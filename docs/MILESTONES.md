@@ -334,6 +334,15 @@ main에서 따로 정한 문서 변경 A~E(2026-10-21)를 이 브랜치 문서�
 - 오픈 베타는 최소 4주, 1.0 날짜는 베타가 끝날 때 정함 (2026-11-09 사람 결정). 1.0 전 필수: 건강 앱 데이터 iCloud 동기화 분리(5.1.3), 계정 유형 확인(5.1.1(ix)), 인앱 구매 등록. 리스크 페이지 https://claude.ai/artifact/NdqLySw8H3kcbmsyhzMdoV
 - [x] PROPOSAL_U1 A1·A2·A3·A4·A5·B1·B2·B3·C1·C2·C3 반영 (D46, `RecordUndo`·`ProteinRules.recentCombos` + 테스트). D1·D2 남음
 
+## D52 — 0.8 다듬기 (2026-11-27 사람 결정 "전부 진행": A~E)
+
+- [x] A 부위 없이 넣은 최근 기록(7일 안)이 있으면 오늘 화면에 "부위 넣기" 카드 (`SiteRules.recentDoseMissingSite` + 테스트)
+- [x] B 위젯 기록 되돌리기: 누른 뒤 10분 동안 위젯에 "되돌리기". 부위를 이미 넣은 기록은 지우지 않음 (`QuickLogUndoState`, `QuickLogService.undo` + 테스트)
+- [x] C 워치 컴플리케이션 백그라운드 새로 고침 (약 한 시간 간격, 시스템이 정함)
+- [x] D Siri가 "마센세"·"Masense"로도 알아듣게 (`INAlternativeAppNames`, Info.plist 키 추가 — 사람 허락)
+- [x] E 잠금 화면 위젯(직사각형)에서도 기록·되돌리기
+- [ ] 실기기 확인: 되돌리기 뒤 위젯·알림이 맞는지, 워치를 열지 않아도 시계 화면이 바뀌는지
+
 ## D51 — 0.8 기록을 더 빨리, 워치 완성 (2026-11-12 사람 결정 "0.8 개발 진행하자 1·2·3·4", IDEAS_AFTER_0.7.md)
 
 - [x] Siri·단축어 "투약 기록"·"다음 투약 언제" (`Intents/DoseIntents.swift`, App Intents). 부위 기록 없음으로 넣고 앱에서 고침, 같은 마디에 두 번 넣지 않음 (`QuickLogRules` + 테스트). 문구에 약 이름 없음

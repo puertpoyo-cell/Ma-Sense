@@ -202,6 +202,10 @@ struct TodayView: View {
                 .coachSpot(.todayTop, viewport: viewport, context: model.coachContext)
             // 처방이 없으면 1-1만 보인다 (SCREENS.md 빈 상태)
             if let prescription {
+                // D52: 위젯·Siri로 부위 없이 넣은 최근 기록이 있으면 바로 고치게
+                if let missing = SiteRules.recentDoseMissingSite(doses: allPrescriptions.flatMap(\.doses).map(\.snapshot), now: now) {
+                    missingSiteCard(missing)
+                }
                 if model.backfillCount > 0, dismissedBackfill != prescription.id.uuidString {
                     backfillCard(count: model.backfillCount, prescriptionID: prescription.id)
                 }
@@ -401,6 +405,22 @@ struct TodayView: View {
     /// D49 직접 입력 또는 건강 앱(이 기기 캐시) 체중이 하나라도 있으면
     private var hasAnyWeight: Bool {
         !weights.isEmpty || !HealthCache.shared.weights.isEmpty
+    }
+
+    /// D52 부위 없이 넣은 기록. 사실만 ("부위가 비어 있습니다"), 재촉 없음
+    private func missingSiteCard(_ dose: DoseSnapshot) -> some View {
+        FrostCard {
+            VStack(alignment: .leading, spacing: Spacing.s3) {
+                Text("today.missingSite.title")
+                    .font(Typography.sectionHeader)
+                    .foregroundStyle(Color.ink)
+                Text(String(format: L10n.string("today.missingSite.body %@"), dose.administeredAt.formatted(.dateTime.month(.defaultDigits).day().weekday(.abbreviated).hour().minute())))
+                    .font(Typography.caption)
+                    .foregroundStyle(Color.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                firstStepButton("today.missingSite.action", systemImage: "mappin.and.ellipse") { sheet = .editDose(dose.id) }
+            }
+        }
     }
 
     private var firstStepsCard: some View {

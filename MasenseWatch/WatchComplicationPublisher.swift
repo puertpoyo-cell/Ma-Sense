@@ -1,4 +1,6 @@
 import Foundation
+import SwiftData
+import WatchKit
 import WidgetKit
 
 /// D51 시계 화면 컴플리케이션에 보일 요약을 워치의 App Group에 쓴다 (iPhone 위젯과 같은 `WidgetSnapshot`, 같은 규칙).
@@ -14,5 +16,38 @@ enum WatchComplicationPublisher {
         guard (try? snapshot.write()) != nil else { return }
         lastPublished = comparable
         WidgetCenter.shared.reloadAllTimelines()
+    }
+}
+
+/// D52 백그라운드 새로 고침. 시스템이 정하는 때에 (대략 한 시간에 한 번까지) 깨워 준다
+enum WatchComplicationRefresh {
+    /// 다음에 깨워 달라고 청하는 간격
+    static let interval: TimeInterval = 60 * 60
+
+    static func scheduleNext(now: Date = .now) {
+        WKApplication.shared().scheduleBackgroundRefresh(withPreferredDate: now.addingTimeInterval(interval), userInfo: nil) { _ in }
+    }
+
+    /// 저장소에서 읽어 요약을 다시 쓴다. iCloud 기록이 들어올 틈을 잠깐 준 뒤 한 번 더
+    @MainActor
+    static func run(calendar: Calendar = .current) async {
+        publish(calendar: calendar)
+        try? await Task.sleep(for: .seconds(6))
+        publish(calendar: calendar)
+    }
+
+    @MainActor
+    private static func publish(calendar: Calendar) {
+        let context = WatchStore.shared.mainContext
+        let prescriptions = (try? context.fetch(FetchDescriptor<Prescription>())) ?? []
+        let active = prescriptions.first { $0.isActive }
+        let allDoses = (try? context.fetch(FetchDescriptor<Dose>())) ?? []
+        WatchComplicationPublisher.publish(
+            prescription: active?.snapshot,
+            doses: active?.doseSnapshots ?? [],
+            allDoses: allDoses.map(\.snapshot),
+            now: .now,
+            calendar: calendar
+        )
     }
 }

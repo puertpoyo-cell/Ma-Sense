@@ -9,7 +9,7 @@ import WatchKit
 @main
 struct MasenseWatchApp: App {
     @WKApplicationDelegateAdaptor private var delegate: WatchAppDelegate
-    private let container = WatchStore.make()
+    private let container = WatchStore.shared
 
     var body: some Scene {
         WindowGroup {
@@ -22,6 +22,8 @@ struct MasenseWatchApp: App {
 /// 워치 저장소: 처방·투약·컨디션만, iPhone과 같은 iCloud 컨테이너. 실패하면 이 워치에만
 enum WatchStore {
     static let models: [any PersistentModel.Type] = [Prescription.self, Dose.self, ConditionCheck.self]
+    /// 앱 화면과 백그라운드 새로 고침(D52)이 같은 저장소를 쓴다
+    static let shared = make()
 
     static func make() -> ModelContainer {
         let schema = Schema(models)
@@ -49,6 +51,22 @@ final class WatchRouter {
 final class WatchAppDelegate: NSObject, WKApplicationDelegate, UNUserNotificationCenterDelegate {
     func applicationDidFinishLaunching() {
         UNUserNotificationCenter.current().delegate = self
+        WatchComplicationRefresh.scheduleNext()
+    }
+
+    /// D52 워치 앱을 열지 않아도 시계 화면의 "다음 투약"이 맞게: 시스템이 깨워 줄 때 iCloud로 들어온 기록으로 요약을 다시 쓴다
+    func handle(_ backgroundTasks: Set<WKRefreshBackgroundTask>) {
+        for task in backgroundTasks {
+            guard task is WKApplicationRefreshBackgroundTask else {
+                task.setTaskCompletedWithSnapshot(false)
+                continue
+            }
+            Task { @MainActor in
+                await WatchComplicationRefresh.run()
+                WatchComplicationRefresh.scheduleNext()
+                task.setTaskCompletedWithSnapshot(false)
+            }
+        }
     }
 
     /// 워치에 떠 있는 동안 온 알림도 짧게 보인다

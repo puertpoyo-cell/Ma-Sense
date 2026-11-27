@@ -24,15 +24,39 @@ enum QuickLogService {
 
     /// 위젯에서 눌러 둔 기록을 저장소에 넣고 비운다. 넣은 수를 돌려준다
     @discardableResult
-    static func drain(in context: ModelContext, calendar: Calendar, queueURL: URL? = QuickLogQueue.fileURL) -> Int {
-        let pending = QuickLogQueue.read(from: queueURL)
-        guard !pending.isEmpty else { return 0 }
+    static func drain(
+        in context: ModelContext,
+        calendar: Calendar,
+        queueURL: URL? = QuickLogQueue.fileURL,
+        undoURL: URL? = QuickLogQueue.undoFileURL
+    ) -> Int {
         var added = 0
-        for date in pending {
-            if case .log = log(in: context, at: date, calendar: calendar) { added += 1 }
+        let pending = QuickLogQueue.read(from: queueURL)
+        if !pending.isEmpty {
+            for date in pending {
+                if case .log = log(in: context, at: date, calendar: calendar) { added += 1 }
+            }
+            QuickLogQueue.clear(at: queueURL)
         }
-        QuickLogQueue.clear(at: queueURL)
+        // D52: 위젯에서 되돌린 기록을 지운다 (넣은 뒤에 처리해서, 앱이 깨어나기 전에 되돌린 것도 맞게 사라진다)
+        let undos = QuickLogQueue.readUndos(from: undoURL)
+        if !undos.isEmpty {
+            for date in undos where undo(in: context, loggedAt: date, calendar: calendar) { added -= 1 }
+            QuickLogQueue.clear(at: undoURL)
+        }
         return added
+    }
+
+    /// 그 시각에 눌러 넣은 기록을 지운다. 부위를 이미 넣었거나 취소한 기록은 건드리지 않는다.
+    /// 방금 만든 것이라 리포트 무결성 규칙의 취소 대신 삭제 (`RecordUndo`와 같음)
+    @discardableResult
+    static func undo(in context: ModelContext, loggedAt date: Date, calendar: Calendar) -> Bool {
+        let administeredAt = DoseTimeRules.roundedDown(date, calendar: calendar)
+        guard let doses = try? context.fetch(FetchDescriptor<Dose>()),
+              let dose = doses.first(where: { $0.site == nil && !$0.isCancelled && $0.administeredAt == administeredAt })
+        else { return false }
+        context.delete(dose)
+        return (try? context.save()) != nil
     }
 
     // MARK: 대답 문구 (Siri·단축어)

@@ -49,4 +49,14 @@ struct LastDoseNote: Equatable {
     let date: Date
     /// 달력 날짜 기준. 오늘이면 0
     let daysAgo: Int
+
+    /// D52 부위 없이 넣은 최근 기록 (위젯 버튼·Siri·단축어, D51). 오늘 화면이 "부위 넣기"를 한 줄 보인다.
+    /// 지난 7일 안의 가장 최근 것만. 한꺼번에 넣은 오래된 기록(D6)은 다시 묻지 않는다
+    static let missingSiteLookback: TimeInterval = 7 * 86_400
+
+    static func recentDoseMissingSite(doses: [DoseSnapshot], now: Date) -> DoseSnapshot? {
+        doses
+            .filter { !$0.isCancelled && $0.site == nil && $0.administeredAt <= now && now.timeIntervalSince($0.administeredAt) < missingSiteLookback }
+            .max { $0.administeredAt < $1.administeredAt }
+    }
 }

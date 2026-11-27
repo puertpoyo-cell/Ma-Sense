@@ -27,6 +27,59 @@ enum QuickLogQueue {
         guard let url else { return }
         try? FileManager.default.removeItem(at: url)
     }
+
+    // MARK: 되돌리기 (D52)
+
+    static let undoFileName = "QuickLogUndoQueue.json"
+
+    static var undoFileURL: URL? {
+        AppGroup.containerURL?.appendingPathComponent(undoFileName)
+    }
+
+    /// 되돌릴 기록을 누른 시각 목록. 앱이 그 시각으로 넣은 "부위 기록 없음" 기록을 지운다
+    static func readUndos(from url: URL? = QuickLogQueue.undoFileURL) -> [Date] {
+        read(from: url)
+    }
+
+    static func appendUndo(_ date: Date, to url: URL? = QuickLogQueue.undoFileURL) {
+        append(date, to: url)
+    }
+}
+
+/// D52 위젯에서 방금 누른 기록을 되돌릴 수 있는 동안의 상태. 위젯이 "되돌리기"를 보일지 이것으로 정한다.
+/// `previous`는 누르기 전 위젯 요약 (앱이 깨어나기 전에 되돌리면 위젯이 이것으로 돌아간다)
+struct QuickLogUndoState: Codable, Equatable {
+    var loggedAt: Date
+    var previous: WidgetSnapshot?
+
+    /// 누른 뒤 이 시간 동안 되돌릴 수 있다
+    static let window: TimeInterval = 10 * 60
+    static let fileName = "QuickLogUndoState.json"
+
+    static var fileURL: URL? {
+        AppGroup.containerURL?.appendingPathComponent(fileName)
+    }
+
+    var expiresAt: Date { loggedAt.addingTimeInterval(Self.window) }
+
+    func isActive(at date: Date) -> Bool {
+        date >= loggedAt && date < expiresAt
+    }
+
+    static func read(from url: URL? = QuickLogUndoState.fileURL) -> QuickLogUndoState? {
+        guard let url, let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(QuickLogUndoState.self, from: data)
+    }
+
+    func write(to url: URL? = QuickLogUndoState.fileURL) {
+        guard let url, let data = try? JSONEncoder().encode(self) else { return }
+        try? data.write(to: url, options: .atomic)
+    }
+
+    static func clear(at url: URL? = QuickLogUndoState.fileURL) {
+        guard let url else { return }
+        try? FileManager.default.removeItem(at: url)
+    }
 }
 
 extension WidgetSnapshot {

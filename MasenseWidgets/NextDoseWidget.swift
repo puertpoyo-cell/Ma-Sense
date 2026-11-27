@@ -22,6 +22,8 @@ struct NextDoseWidget: Widget {
 struct NextDoseEntry: TimelineEntry {
     let date: Date
     let snapshot: WidgetSnapshot
+    /// D52 방금 위젯에서 기록했고 아직 되돌릴 수 있다
+    var canUndo = false
 
     var countdown: WidgetCountdown { snapshot.countdown(at: date, calendar: .current) }
     var showsDone: Bool { snapshot.showsDone(at: date, calendar: .current) }
@@ -47,7 +49,14 @@ struct NextDoseProvider: TimelineProvider {
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<NextDoseEntry>) -> Void) {
         let snapshot = WidgetSnapshot.read() ?? .empty
-        let entries = snapshot.timelineDates(from: .now, calendar: .current).map { NextDoseEntry(date: $0, snapshot: snapshot) }
+        let now = Date.now
+        let undo = QuickLogUndoState.read()
+        var dates = snapshot.timelineDates(from: now, calendar: .current)
+        // D52: 되돌리기는 누른 뒤 10분 동안만. 끝나는 시각에 한 번 더 그린다
+        if let undo, undo.isActive(at: now) {
+            dates = (dates + [undo.expiresAt]).sorted()
+        }
+        let entries = dates.map { NextDoseEntry(date: $0, snapshot: snapshot, canUndo: undo?.isActive(at: $0) ?? false) }
         // 마지막 항목 뒤에는 다시 읽는다. 기록이 바뀌면 앱이 바로 다시 그리게 한다 (WidgetService)
         completion(Timeline(entries: entries, policy: .atEnd))
     }
@@ -116,7 +125,16 @@ struct NextDoseWidgetView: View {
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
             }
-            if entry.opensDoseLog {
+            if entry.canUndo {
+                // D52: 방금 위젯에서 넣은 기록 되돌리기
+                Button(intent: UndoQuickLogIntent()) {
+                    Text("widget.action.undo")
+                        .font(.caption.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .tint(WidgetPalette.ink)
+            } else if entry.opensDoseLog {
                 // D51: 예정일이거나 지났으면 앱을 열지 않고 바로 기록 (부위는 나중에 앱에서)
                 Button(intent: QuickLogDoseIntent()) {
                     Text("widget.action.log")
@@ -188,7 +206,18 @@ struct NextDoseWidgetView: View {
                     .font(.headline)
                     .monospacedDigit()
             }
-            if let scheduled = scheduledDate {
+            // D52: 잠금 화면에서도 기록·되돌리기
+            if entry.canUndo {
+                Button(intent: UndoQuickLogIntent()) {
+                    Text("widget.action.undo").font(.caption.weight(.semibold))
+                }
+                .buttonStyle(.plain)
+            } else if entry.opensDoseLog {
+                Button(intent: QuickLogDoseIntent()) {
+                    Label("widget.action.log", systemImage: "plus.circle.fill").font(.caption.weight(.semibold))
+                }
+                .buttonStyle(.plain)
+            } else if let scheduled = scheduledDate {
                 Text(scheduled.formatted(.dateTime.weekday(.abbreviated).hour().minute()))
                     .font(.caption)
                     .monospacedDigit()
