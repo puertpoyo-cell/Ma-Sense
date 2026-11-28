@@ -225,6 +225,43 @@ New in 0.8: Siri and Shortcuts actions ("Log dose", "Next dose"), a home screen 
 - 기록을 빠뜨린 순간과 이유, 헷갈린 문구나 화면
 ```
 
+### 0.9 (50) 오픈 베타 올리기 (2026-11-28, 업로드 끝남)
+
+1. 처리방침 재배포 (2026-11-28 시행본, 걸음 수·물 읽기와 말투 저장). 저장소 밖 복사본으로 올린다: `cd ~/Developer/Ma-Sense && git checkout -- . && git pull origin main && rm -rf ~/masense-privacy-deploy && cp -R docs/privacy ~/masense-privacy-deploy && cd ~/masense-privacy-deploy && npx vercel --prod`. `https://masense-privacy.vercel.app/` 시행일 확인
+2. App Store Connect > TestFlight에서 0.9 (50)이 "제출 준비 완료"인지 확인
+3. 내부 테스트로 먼저 받아 실기기 확인 (MILESTONES.md D52·D53의 실기기 확인 줄)
+4. **테스트 정보** > 심사 메모를 3절 "베타 앱 심사 메모"로 다시 붙여 넣고(건강 앱 항목에 step count, water intake가 들어감) 끝에 아래 줄을 더한다
+5. 그룹 **Open beta** > 빌드 > + > 0.9 (50) > "테스트할 내용"에 아래 문구 > 심사에 제출
+6. "테스트 중"이 되면 `docs/BETA_GUIDE.md`를 테스터에게 보낸다
+
+심사 메모에 더할 줄:
+
+```
+New in 0.8 and 0.9: Siri and Shortcuts actions ("Log dose", "Next dose") on iPhone and Apple Watch, a widget button that logs a dose record (with undo), a condition check and a watch face complication on Apple Watch, a weekly notification that lists record counts only, read-only step count and water intake from HealthKit shown as numbers on the day card (not stored, not sent to iCloud), an English version of the report, and the coach tone setting synced through the user's iCloud key-value store (the tone setting only, no health data). None of these give medical advice or dose guidance.
+```
+
+테스트할 내용 (0.9):
+
+```
+0.9에서 새로 생긴 것을 써 보고 알려 주세요.
+
+1. 위젯: 투약 예정일에 홈 화면·잠금 화면 위젯의 "투약 기록"으로 기록해 보세요. 10분 안에는 "되돌리기"가 됩니다. 부위는 오늘 화면의 "부위 넣기"로 넣습니다
+2. Siri·단축어: "마선생 투약 기록", "마선생 다음 투약 언제"라고 말해 보세요. Apple Watch에서도 됩니다
+3. 건강 앱을 연결하면 기록 탭 하루 카드에 그날 걸음 수와 물 섭취가 숫자로 보입니다
+4. 한 주의 마지막 날 저녁에 그 주 기록을 숫자로 알려 주는 알림이 옵니다 (설정의 마선생 알림을 따릅니다)
+5. 리포트 화면의 "영어로 보기"로 영어 리포트를 만들어 보세요
+6. 설정에서 마선생 말투를 바꾸면 내 다른 기기와 Apple Watch에도 맞춰집니다
+7. Apple Watch: 투약 다음 날 컨디션 기록, 시계 화면에 다음 투약까지 남은 날
+8. 베타 기간에는 리포트 PDF 내보내기가 무료입니다
+
+알려 주시면 도움이 되는 것
+- Siri가 말을 알아듣지 못했을 때 무엇이라고 말했는지
+- 위젯으로 기록하거나 되돌린 뒤 위젯·알림이 맞지 않은 경우
+- 영어 리포트에 한국어가 섞여 나온 곳
+- 워치에서 남긴 기록이 iPhone에 보이지 않은 경우
+- 기록을 빠뜨린 순간과 이유, 헷갈린 문구나 화면
+```
+
 ### 빌드마다 (자동 업로드 뒤)
 
 - 외부 그룹에 새 빌드를 추가하려면 그룹 > 빌드 > +. **자동 배포**를 켜 두면 올라온 빌드가 바로 그룹에 들어간다 (TestFlight > 그룹 > 설정)
