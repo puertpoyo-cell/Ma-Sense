@@ -151,6 +151,26 @@ struct CoachReminderTests {
                                          lastRecord: last, now: now, calendar: calendar)
     }
 
+    // D53 한 주 정리: 구간 마지막 날 저녁, 다른 마선생 알림이 있는 날은 양보
+    @Test func weeklyNoteYieldsToOtherCoachReminders() {
+        let weekly = (fire: d(11, 19, 20), text: "note")
+        let alone = NotificationRules.coachReminders(enabled: true, nextClinicDate: nil, openQuestions: 0, pensLastDose: nil, lastRecord: nil,
+                                                     weekly: weekly, now: d(11, 16, 9), calendar: calendar)
+        #expect(alone == [PlannedNotification(id: "coach.weekly", kind: .coachWeekly, fireDate: d(11, 19, 20), text: "note")])
+        let withClinic = NotificationRules.coachReminders(enabled: true, nextClinicDate: d(11, 20, 10), openQuestions: 0, pensLastDose: nil, lastRecord: nil,
+                                                          weekly: weekly, now: d(11, 16, 9), calendar: calendar)
+        #expect(withClinic.map(\.kind) == [.coachClinicEve])
+        #expect(NotificationKind.coachWeekly.isCoach)
+    }
+
+    @Test func weeklyNotePartsSkipZerosAndFireOnLastEvening() {
+        let period = DateInterval(start: d(11, 13), end: d(11, 20))
+        let summary = WeeklySummary(period: period, doseCount: 1, conditionCheckCount: 2, topSymptoms: [], weightCount: 0, weightChangeText: nil,
+                                    proteinDays: 5, proteinMetDays: nil, strengthCount: 0, lightActivityCount: 3)
+        #expect(WeeklySummaryRules.noteParts(summary) == [.doses(1), .conditionChecks(2), .proteinDays(5), .lightActivity(3)])
+        #expect(WeeklySummaryRules.noteFireDate(period: period, calendar: calendar) == d(11, 19, 20))
+    }
+
     @Test func clinicEveOnlyWhenQuestionsEmpty() {
         let p = plan(clinic: d(11, 20, 10), now: d(11, 10, 9))
         #expect(p == [PlannedNotification(id: "coach.clinicEve", kind: .coachClinicEve, fireDate: d(11, 19, 20))])

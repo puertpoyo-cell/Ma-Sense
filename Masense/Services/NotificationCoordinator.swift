@@ -50,6 +50,7 @@ final class NotificationCoordinator {
             openQuestions: openQuestions,
             pensLastDose: facts.pensLastDose,
             lastRecord: records.max(),
+            weekly: prescription.flatMap { Self.weeklyNote(prescription: $0, checks: checks, context: context, now: now, calendar: calendar) },
             now: now,
             calendar: calendar
         )
@@ -64,6 +65,43 @@ final class NotificationCoordinator {
             )
         }
         return NotificationRules.sorted(plan)
+    }
+}
+
+extension NotificationCoordinator {
+    /// D53 이번 구간(투약 요일부터 7일)의 기록을 숫자로 한 줄. 기록이 하나도 없으면 보내지 않는다.
+    /// 알림을 다시 맞출 때(앱을 열 때·기록할 때)마다 그때까지의 숫자로 다시 쓴다
+    static func weeklyNote(prescription: Prescription, checks: [ConditionCheckSnapshot], context: ModelContext, now: Date, calendar: Calendar) -> (fire: Date, text: String)? {
+        guard let period = SymptomFlowRules.recentPeriods(prescription: prescription.snapshot, now: now, calendar: calendar, count: 1).last,
+              let fire = WeeklySummaryRules.noteFireDate(period: period, calendar: calendar)
+        else { return nil }
+        let summary = WeeklySummaryRules.summary(
+            period: period,
+            doses: prescription.doseSnapshots,
+            checks: checks,
+            weights: HealthCache.shared.weights(adding: ((try? WeightSample.all(in: context)) ?? []).map(\.snapshot)),
+            proteins: ((try? context.fetch(FetchDescriptor<ProteinEntry>())) ?? []).map(\.snapshot),
+            sessions: HealthCache.shared.sessions(adding: ((try? context.fetch(FetchDescriptor<StrengthSession>())) ?? []).map(\.snapshot)),
+            proteinTarget: nil,
+            calendar: calendar
+        )
+        guard let text = weeklyNoteText(WeeklySummaryRules.noteParts(summary)) else { return nil }
+        return (fire, text)
+    }
+
+    static func weeklyNoteText(_ parts: [WeeklyNotePart]) -> String? {
+        guard !parts.isEmpty else { return nil }
+        let pieces = parts.map { part -> String in
+            switch part {
+            case let .doses(n): return String(format: L10n.string("weekly.note.doses %lld"), n)
+            case let .conditionChecks(n): return String(format: L10n.string("weekly.note.conditionChecks %lld"), n)
+            case let .weights(n): return String(format: L10n.string("weekly.note.weights %lld"), n)
+            case let .proteinDays(n): return String(format: L10n.string("weekly.note.proteinDays %lld"), n)
+            case let .strength(n): return String(format: L10n.string("weekly.note.strength %lld"), n)
+            case let .lightActivity(n): return String(format: L10n.string("weekly.note.lightActivity %lld"), n)
+            }
+        }
+        return String(format: L10n.string("notif.coach.weekly %@"), pieces.joined(separator: L10n.string("weekly.note.separator")))
     }
 }
 

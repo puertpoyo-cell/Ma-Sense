@@ -95,7 +95,6 @@
 				App/AppRuntime.swift,
 				Intents/DoseIntents.swift,
 				Resources/AppShortcuts.xcstrings,
-				Services/QuickLogService.swift,
 				App/AppServices.swift,
 				App/CloudKitSchemaInitializer.swift,
 				App/MasenseApp.swift,

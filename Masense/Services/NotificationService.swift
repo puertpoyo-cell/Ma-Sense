@@ -101,6 +101,8 @@ final class NotificationService: NotificationScheduling {
     static let kindKey = "kind"
 
     static func body(for item: PlannedNotification) -> String {
+        // D53 한 주 정리는 숫자를 넣어 미리 만든 문장
+        if let text = item.text { return text }
         // D47 마선생 알림은 매운맛이면 단호한 문장
         let spicy = item.kind.isCoach && UserDefaults.standard.string(forKey: CoachTone.key) == CoachTone.spicy.rawValue
         let format = String(localized: String.LocalizationValue(item.kind.bodyKey + (spicy ? ".spicy" : "")))

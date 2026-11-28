@@ -31,13 +31,13 @@ enum WatchComplicationRefresh {
     /// 저장소에서 읽어 요약을 다시 쓴다. iCloud 기록이 들어올 틈을 잠깐 준 뒤 한 번 더
     @MainActor
     static func run(calendar: Calendar = .current) async {
-        publish(calendar: calendar)
+        publishNow(calendar: calendar)
         try? await Task.sleep(for: .seconds(6))
-        publish(calendar: calendar)
+        publishNow(calendar: calendar)
     }
 
     @MainActor
-    private static func publish(calendar: Calendar) {
+    static func publishNow(calendar: Calendar = .current) {
         let context = WatchStore.shared.mainContext
         let prescriptions = (try? context.fetch(FetchDescriptor<Prescription>())) ?? []
         let active = prescriptions.first { $0.isActive }

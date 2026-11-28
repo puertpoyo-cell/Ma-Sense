@@ -1,7 +1,8 @@
 import Foundation
 import SwiftData
 
-/// D51 한 번에 투약 기록 (위젯 버튼·Siri·단축어). 부위 기록 없음으로 넣는다. 규칙은 `QuickLogRules`
+/// D51 한 번에 투약 기록 (위젯 버튼·Siri·단축어). 부위 기록 없음으로 넣는다. 규칙은 `QuickLogRules`.
+/// 워치 타깃에도 들어간다 (D53 워치 Siri). Foundation·SwiftData와 `Shared/`만 쓴다
 @MainActor
 enum QuickLogService {
     /// 지금 시각으로 기록한다. 결과를 그대로 돌려준다 (이미 기록했으면 넣지 않음)

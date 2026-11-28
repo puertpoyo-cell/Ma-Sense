@@ -10,11 +10,13 @@ enum NotificationKind: String, CaseIterable {
     case coachPensShort
     /// D47 마선생 알림: 기록이 n일째 비어 있다
     case coachRecordGap
+    /// D53 마선생 알림: 이번 주 기록을 숫자로 한 줄 (구간 마지막 날 저녁, 기록이 있을 때만)
+    case coachWeekly
 
     /// 할 일이 생긴 날에만 오는 마선생 알림 (설정에서 따로 끄고 켠다)
     var isCoach: Bool {
         switch self {
-        case .coachClinicEve, .coachPensShort, .coachRecordGap: return true
+        case .coachClinicEve, .coachPensShort, .coachRecordGap, .coachWeekly: return true
         default: return false
         }
     }
@@ -32,6 +34,7 @@ enum NotificationKind: String, CaseIterable {
         case .coachClinicEve: return "notif.coach.clinicEve"
         case .coachPensShort: return "notif.coach.pensShort"
         case .coachRecordGap: return "notif.coach.recordGap"
+        case .coachWeekly: return "notif.coach.weekly"
         }
     }
 }
@@ -43,12 +46,15 @@ struct PlannedNotification: Equatable, Identifiable {
     let fireDate: Date
     /// `prescriptionLow`의 남은 회차 n
     let argument: Int?
+    /// 이미 만들어 둔 본문 (D53 한 주 정리). 있으면 `kind.bodyKey` 대신 이것을 보낸다
+    let text: String?
 
-    init(id: String, kind: NotificationKind, fireDate: Date, argument: Int? = nil) {
+    init(id: String, kind: NotificationKind, fireDate: Date, argument: Int? = nil, text: String? = nil) {
         self.id = id
         self.kind = kind
         self.fireDate = fireDate
         self.argument = argument
+        self.text = text
     }
 }
 
@@ -195,7 +201,7 @@ enum NotificationRules {
     static let recordGapFirstDays = 3
     static let recordGapRepeatDays = 7
 
-    /// 할 일이 생긴 날에만, 하루 하나. 같은 날이면 펜 > 진료 > 기록 빔. 밤 10시~아침 8시에는 없다 (시각 고정).
+    /// 할 일이 생긴 날에만, 하루 하나. 같은 날이면 펜 > 진료 > 기록 빔 > 한 주 정리(D53, `weekly`). 밤 10시~아침 8시에는 없다 (시각 고정).
     /// `lastRecord`는 투약·컨디션·체중·단백질·운동·습관 기록 중 가장 최근 시각
     static func coachReminders(
         enabled: Bool,
@@ -203,6 +209,7 @@ enum NotificationRules {
         openQuestions: Int,
         pensLastDose: Date?,
         lastRecord: Date?,
+        weekly: (fire: Date, text: String)? = nil,
         now: Date,
         calendar: Calendar
     ) -> [PlannedNotification] {
@@ -230,6 +237,10 @@ enum NotificationRules {
                 }
                 days += recordGapRepeatDays
             }
+        }
+
+        if let weekly, inRange(weekly.fire) {
+            candidates.append((3, PlannedNotification(id: "coach.weekly", kind: .coachWeekly, fireDate: weekly.fire, text: weekly.text)))
         }
 
         // 하루 하나

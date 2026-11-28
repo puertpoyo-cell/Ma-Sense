@@ -104,3 +104,33 @@ enum WeeklySummaryRules {
         )
     }
 }
+
+/// D53 한 주 정리 한 줄의 조각. 숫자 사실만, 0인 것은 뺀다. 체중 변화·목표 달성은 넣지 않는다 (평가로 읽히지 않게)
+enum WeeklyNotePart: Equatable {
+    case doses(Int)
+    case conditionChecks(Int)
+    case weights(Int)
+    case proteinDays(Int)
+    case strength(Int)
+    case lightActivity(Int)
+}
+
+extension WeeklySummaryRules {
+    static func noteParts(_ summary: WeeklySummary) -> [WeeklyNotePart] {
+        let all: [(Int, WeeklyNotePart)] = [
+            (summary.doseCount, .doses(summary.doseCount)),
+            (summary.conditionCheckCount, .conditionChecks(summary.conditionCheckCount)),
+            (summary.weightCount, .weights(summary.weightCount)),
+            (summary.proteinDays, .proteinDays(summary.proteinDays)),
+            (summary.strengthCount, .strength(summary.strengthCount)),
+            (summary.lightActivityCount, .lightActivity(summary.lightActivityCount)),
+        ]
+        return all.filter { $0.0 > 0 }.map(\.1)
+    }
+
+    /// 구간 마지막 날 저녁 (마선생 저녁 알림 시각)
+    static func noteFireDate(period: DateInterval, calendar: Calendar) -> Date? {
+        guard let lastDay = calendar.date(byAdding: .day, value: -1, to: period.end) else { return nil }
+        return calendar.date(bySettingHour: NotificationRules.coachEveningHour, minute: 0, second: 0, of: lastDay)
+    }
+}
