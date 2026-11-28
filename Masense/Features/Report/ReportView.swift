@@ -18,6 +18,8 @@ struct ReportView: View {
     @State private var period: ReportPeriod?
     @State private var showsQuestions = false
     @State private var pdfURL: URL?
+    /// D53 리포트를 영어로
+    @AppStorage(ReportLanguage.key) private var english = false
     @State private var showsPurchase = false
     @State private var overflows = false
     /// 펼침 배치용 스크롤 화면 크기 (D23)
@@ -68,6 +70,7 @@ struct ReportView: View {
                                     VStack(alignment: .leading, spacing: Spacing.cardGap) {
                                         questionsCard
                                         periodPicker
+                                        languageToggle
                                         if overflows {
                                             NoticeLine("report.overflow")
                                         }
@@ -80,6 +83,7 @@ struct ReportView: View {
                             } else {
                                 questionsCard
                                 periodPicker
+                                languageToggle
                                 preview(report)
                                 if overflows {
                                     NoticeLine("report.overflow")
@@ -173,6 +177,14 @@ struct ReportView: View {
         .pickerStyle(.segmented)
     }
 
+    /// D53 해외 진료·영문 기록용. 미리보기와 PDF가 함께 바뀐다
+    private var languageToggle: some View {
+        Toggle("report.english", isOn: $english)
+            .font(Typography.label)
+            .foregroundStyle(Color.ink)
+            .tint(Color.accent)
+    }
+
     // MARK: 미리보기·내보내기
 
     private func preview(_ report: ClinicReport) -> some View {
@@ -190,7 +202,7 @@ struct ReportView: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint(Text("report.zoom.hint"))
-        .task(id: report) {
+        .task(id: OverflowKey(report: report, english: english)) {
             overflows = !ReportRenderer.fitsOnePage(report, calendar: calendar)
         }
         .fullScreenCover(item: Binding(
@@ -201,6 +213,12 @@ struct ReportView: View {
         }
     }
 
+    /// 넘침은 언어가 바뀌어도 다시 잰다 (영어 문구는 길이가 다르다)
+    private struct OverflowKey: Equatable {
+        let report: ClinicReport
+        let english: Bool
+    }
+
     private struct ZoomedReport: Identifiable {
         let report: ClinicReport
         var id: Date { report.generatedAt }
@@ -208,7 +226,7 @@ struct ReportView: View {
 
     private func export(_ report: ClinicReport) -> some View {
         exportControls
-            .task(id: ExportKey(report: report, isPurchased: isPurchased)) {
+            .task(id: ExportKey(report: report, isPurchased: isPurchased, english: english)) {
                 await renderIfPurchased(report)
             }
     }
@@ -234,6 +252,7 @@ struct ReportView: View {
     private struct ExportKey: Equatable {
         let report: ClinicReport
         let isPurchased: Bool
+        let english: Bool
     }
 
     private func renderIfPurchased(_ report: ClinicReport) async {

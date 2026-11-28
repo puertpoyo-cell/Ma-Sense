@@ -29,7 +29,19 @@ struct ReportPage: View {
     /// 섹션 분할선·차트 격자
     private let hairline = Color.paperHairline
 
+    /// D53 영어로 보기 (리포트 화면의 스위치). 미리보기·PDF가 같은 뷰라 함께 바뀐다. 직접 적은 메모는 적은 그대로
+    @AppStorage(ReportLanguage.key) private var english = false
+    @Environment(\.locale) private var deviceLocale
+
+    private var bundle: Bundle? { english ? ReportLanguage.englishBundle : nil }
+
+    private func l(_ key: String) -> String { L10n.string(key, bundle: bundle) }
+
     var body: some View {
+        page.environment(\.locale, english ? ReportLanguage.englishLocale : deviceLocale)
+    }
+
+    private var page: some View {
         VStack(alignment: .leading, spacing: 3 * Self.mm) {
             header
             summary
@@ -245,7 +257,7 @@ struct ReportPage: View {
                         Text(verbatim: "(\(offsetText))").font(.system(size: 6))
                     }
                 }
-                Text(L10n.string("site.short." + (site?.rawValue ?? "unknown"))).font(.system(size: 7.5))
+                Text(verbatim: l("site.short." + (site?.rawValue ?? "unknown"))).font(.system(size: 7.5))
                 Text("report.cell.sequence \(sequence)").font(.system(size: 7)).foregroundStyle(gray)
             case .missed:
                 Text(verbatim: shortDate(cell.scheduledDate)).font(.system(size: 8, weight: .semibold))
@@ -343,7 +355,7 @@ struct ReportPage: View {
                     .foregroundStyle(gray)
                     ForEach(report.symptoms) { row in
                         GridRow {
-                            Text(row.symptom.localizedName)
+                            Text(verbatim: l("symptom." + row.symptom.rawValue))
                             Text("report.symptoms.count \(row.count)")
                             Text(SymptomChip.severityLabel(row.maxSeverity))
                             Text(LocalizedStringKey(timingKey(row.timing)))
@@ -413,7 +425,7 @@ struct ReportPage: View {
     private func sleepLine(_ sleep: SleepSummary) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             sectionTitle("report.section.sleep")
-            Text(verbatim: SleepFormat.summaryText(sleep))
+            Text(verbatim: SleepFormat.summaryText(sleep, bundle: bundle))
                 .font(.system(size: 8))
                 .monospacedDigit()
                 .lineLimit(1)
@@ -430,7 +442,7 @@ struct ReportPage: View {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: gutter), GridItem(.flexible(), spacing: gutter)], alignment: .leading, spacing: 1.5 * Self.mm) {
                 ForEach(report.labs) { line in
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
-                        Text(verbatim: line.item == .custom ? (line.customName ?? "") : L10n.string("lab.item." + line.item.rawValue))
+                        Text(verbatim: line.item == .custom ? (line.customName ?? "") : l("lab.item." + line.item.rawValue))
                             .font(.system(size: 8))
                             .lineLimit(1)
                         Spacer(minLength: 4)

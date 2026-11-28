@@ -231,8 +231,8 @@ struct HealthDayRow: View {
 /// 잠 숫자 표기
 enum SleepFormat {
     /// "6시간 40분"
-    static func duration(_ minutes: Int) -> String {
-        String(format: L10n.string("sleep.duration %lld %lld"), minutes / 60, minutes % 60)
+    static func duration(_ minutes: Int, bundle: Bundle? = nil) -> String {
+        String(format: L10n.string("sleep.duration %lld %lld", bundle: bundle), minutes / 60, minutes % 60)
     }
 
     /// "4:50" (24시간)
@@ -251,10 +251,10 @@ enum SleepFormat {
     }
 
     /// 물어볼 것·리포트에 쓰는 사실 문장. 질문은 사용자가 덧붙인다
-    static func summaryText(_ summary: SleepSummary) -> String {
+    static func summaryText(_ summary: SleepSummary, bundle: Bundle? = nil) -> String {
         String(
-            format: L10n.string("sleep.summary %lld %@ %@ %@"),
-            summary.nights, duration(summary.averageAsleepMinutes), count(summary.averageAwakenings), clock(summary.averageWakeMinute)
+            format: L10n.string("sleep.summary %lld %@ %@ %@", bundle: bundle),
+            summary.nights, duration(summary.averageAsleepMinutes, bundle: bundle), count(summary.averageAwakenings), clock(summary.averageWakeMinute)
         )
     }
 

@@ -13167,6 +13167,23 @@
         }
       }
     },
+    "report.english": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in English"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영어로 보기"
+          }
+        }
+      }
+    },
     "report.export": {
       "extractionState": "manual",
       "localizations": {
