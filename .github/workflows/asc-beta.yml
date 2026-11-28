@@ -1,0 +1,42 @@
+name: ASC beta texts
+
+# TestFlight 빌드에 "테스트할 내용"과 심사 메모를 넣고 외부 그룹에 더한다 (docs/asc/*.txt).
+# 손으로만 돌린다. 저장소가 공개라 로그에는 상태만 찍는다
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "버전 (예: 0.9)"
+        required: true
+      build:
+        description: "빌드 번호 (예: 50)"
+        required: true
+      group:
+        description: "외부 테스트 그룹 이름"
+        default: "Open beta"
+      submit:
+        description: "베타 심사에 제출"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  texts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet "pyjwt[crypto]"
+      - name: Put texts
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          APP_ID: "6826698144"
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          GROUP: ${{ inputs.group }}
+          SUBMIT: ${{ inputs.submit }}
+        run: python3 scripts/asc_beta.py

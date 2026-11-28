@@ -1,0 +1,13 @@
+Masense is a personal logging tool for adults on a once-weekly injection prescribed by their doctor. It does not give medical advice, dose guidance, or diagnosis.
+
+No account or sign-in is needed. Onboarding can be completed without entering a prescription.
+
+During the beta, PDF export is free for testing. No purchase is needed.
+
+Apple Watch app (new in 0.7): shows the next scheduled day, logs an injection record, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.
+
+HealthKit: read only (weight, body fat, lean mass, workouts, sleep, step count, water intake). HealthKit data stays on the device and is not stored in iCloud.
+
+Data is stored on the device and in the user's private iCloud. There is no server, no analytics, and no ads.
+
+New in 0.8 and 0.9: Siri and Shortcuts actions ("Log dose", "Next dose") on iPhone and Apple Watch, a widget button that logs a dose record (with undo), a condition check and a watch face complication on Apple Watch, a weekly notification that lists record counts only, read-only step count and water intake from HealthKit shown as numbers on the day card (not stored, not sent to iCloud), an English version of the report, and the coach tone setting synced through the user's iCloud key-value store (the tone setting only, no health data). None of these give medical advice or dose guidance.
