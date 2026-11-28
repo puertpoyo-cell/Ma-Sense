@@ -231,7 +231,12 @@ struct HealthDayRow: View {
 /// 잠 숫자 표기
 enum SleepFormat {
     /// "6시간 40분"
-    static func duration(_ minutes: Int, bundle: Bundle? = nil) -> String {
+    static func duration(_ minutes: Int) -> String {
+        duration(minutes, bundle: nil)
+    }
+
+    /// D53 리포트 영어판: 지정한 언어 묶음으로
+    static func duration(_ minutes: Int, bundle: Bundle?) -> String {
         String(format: L10n.string("sleep.duration %lld %lld", bundle: bundle), minutes / 60, minutes % 60)
     }
 
