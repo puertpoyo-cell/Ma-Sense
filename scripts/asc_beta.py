@@ -8,6 +8,7 @@
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -24,11 +25,18 @@ GROUP = os.environ.get("GROUP", "Open beta")
 SUBMIT = os.environ.get("SUBMIT", "false") == "true"
 
 
+def private_key():
+    # 붙여 넣을 때 줄 바꿈이 깨진 키도 받는다: 머리글·공백을 걷어 내고 본문만 64자씩 다시 줄 바꿈 (testflight.yml과 같음)
+    body = re.sub(r"-----[A-Z ]+-----|\s", "", os.environ["PRIVATE_KEY"])
+    lines = "\n".join(body[i:i + 64] for i in range(0, len(body), 64))
+    return f"-----BEGIN PRIVATE KEY-----\n{lines}\n-----END PRIVATE KEY-----\n"
+
+
 def token():
     now = int(time.time())
     return jwt.encode(
         {"iss": os.environ["ISSUER_ID"], "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"},
-        os.environ["PRIVATE_KEY"],
+        private_key(),
         algorithm="ES256",
         headers={"kid": os.environ["KEY_ID"]},
     )
