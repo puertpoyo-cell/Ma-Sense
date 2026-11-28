@@ -55,12 +55,15 @@ jobs:
             -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO \
             -resultBundlePath TestResults.xcresult \
-            test
+            test 2>&1 | tee xcodebuild.log
 
       - name: Show test failures
         if: failure()
         run: |
           # 크래시·실패 원인은 xcodebuild 로그에 안 나오고 결과 번들에만 남는다
+          # 빌드 오류 줄을 맨 끝에 모아 보인다 (로그가 길어 찾기 어렵다)
+          echo "== build errors"
+          grep -E "error:|error :" xcodebuild.log | sort -u | head -40 || true
           xcrun xcresulttool get test-results summary --path TestResults.xcresult --format json \
             | jq '{result, failedTests, testFailures}' || true
           # "Test crashed with signal trap"의 원인 줄(Fatal error 등)은 시뮬레이터 크래시 보고서에 있다
