@@ -190,6 +190,44 @@ struct SleepDayRow: View {
     }
 }
 
+/// D53 기록 탭 하루 카드의 그날 걸음 수·물 섭취. 건강 앱에 없으면 그리지 않는다. 숫자만, 목표·평가 없음
+struct HealthDayRow: View {
+    let day: Date
+    @Environment(\.calendar) private var calendar
+    @Environment(\.services) private var services
+    @State private var totals = HealthDayTotals.empty
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if !totals.isEmpty {
+                BlueprintDivider()
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.s3) {
+                    Image(systemName: "figure.walk")
+                        .font(.caption)
+                        .foregroundStyle(Color.accent)
+                        .frame(width: 8)
+                        .accessibilityHidden(true)
+                    if let steps = totals.steps {
+                        Text(String(format: L10n.string("health.day.steps %@"), steps.formatted()))
+                    }
+                    if let water = totals.waterMilliliters {
+                        Text(String(format: L10n.string("health.day.water %@"), water.formatted()))
+                    }
+                    Spacer(minLength: 0)
+                }
+                .font(Typography.caption)
+                .monospacedDigit()
+                .foregroundStyle(Color.inkSecondary)
+                .padding(Spacing.cellPadding)
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .task(id: day) {
+            totals = (try? await services.healthKit.dayTotals(in: HealthDayRules.dayInterval(for: day, calendar: calendar))) ?? .empty
+        }
+    }
+}
+
 /// 잠 숫자 표기
 enum SleepFormat {
     /// "6시간 40분"

@@ -141,7 +141,7 @@ During the beta, PDF export is free for testing. No purchase is needed.
 
 Apple Watch app (new in 0.7): shows the next scheduled day, logs an injection record, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.
 
-HealthKit: read only (weight, body fat, lean mass, workouts, sleep). HealthKit data stays on the device and is not stored in iCloud.
+HealthKit: read only (weight, body fat, lean mass, workouts, sleep, step count, water intake). HealthKit data stays on the device and is not stored in iCloud.
 
 Data is stored on the device and in the user's private iCloud. There is no server, no analytics, and no ads.
 ```

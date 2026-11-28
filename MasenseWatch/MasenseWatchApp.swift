@@ -52,6 +52,7 @@ final class WatchAppDelegate: NSObject, WKApplicationDelegate, UNUserNotificatio
     func applicationDidFinishLaunching() {
         UNUserNotificationCenter.current().delegate = self
         WatchComplicationRefresh.scheduleNext()
+        CoachToneSync.shared.start()
     }
 
     /// D52 워치 앱을 열지 않아도 시계 화면의 "다음 투약"이 맞게: 시스템이 깨워 줄 때 iCloud로 들어온 기록으로 요약을 다시 쓴다

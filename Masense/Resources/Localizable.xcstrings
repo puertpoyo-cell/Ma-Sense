@@ -8114,6 +8114,40 @@
         }
       }
     },
+    "health.day.steps %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ steps"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "걸음 %@"
+          }
+        }
+      }
+    },
+    "health.day.water %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water %@ mL"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "물 %@ mL"
+          }
+        }
+      }
+    },
     "history.backfill": {
       "extractionState": "manual",
       "localizations": {

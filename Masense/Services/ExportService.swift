@@ -227,6 +227,8 @@ enum ExportService {
     static func deleteAll(context: ModelContext) throws {
         // D49 이 기기에만 둔 건강 앱 캐시도 지운다 (다음 동기화 때 건강 앱에서 다시 읽는다)
         HealthCache.shared.clear()
+        // D53 iCloud 키-값 저장소에 둔 말투도 지운다
+        CoachToneSync.shared.clear()
         try deleteRecords(context: context)
         try context.fetch(FetchDescriptor<ClinicPhoto>()).forEach { context.delete($0) }
         try context.fetch(FetchDescriptor<UserSettings>()).forEach { context.delete($0) }

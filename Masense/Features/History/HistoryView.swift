@@ -371,6 +371,8 @@ struct HistoryView: View {
                 bodyRows(entries)
                 habitRows(entries)
                 SleepDayRow(day: day)
+                // D53: 그날 걸음 수·물 (건강 앱, 숫자만)
+                HealthDayRow(day: day)
                 memoRow(day: day)
                 addDoseRow(day: day, today: today, hasDose: !entries.doses.isEmpty)
             }

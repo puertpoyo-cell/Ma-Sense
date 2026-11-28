@@ -27,6 +27,8 @@ struct MasenseApp: App {
             fatalError("ModelContainer could not be created: \(error)")
         }
         AppRuntime.services = services
+        // D53: 마선생 말투를 내 기기끼리 맞춘다
+        CoachToneSync.shared.start()
         // D51: 위젯의 "투약 기록"이 앱 프로세스에서 돌면 바로 저장소에 넣고 알림·위젯을 다시 맞춘다
         let services = services, container = container
         QuickLogBridge.drain = { @MainActor in

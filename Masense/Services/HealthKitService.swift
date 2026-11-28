@@ -18,6 +18,8 @@ protocol HealthKitReading: AnyObject {
     func workouts(since: Date) async throws -> [HealthWorkout]
     /// D37: 수면 조각. 저장하지 않고 잠 흐름·하루 카드·리포트를 그릴 때마다 읽는다
     func sleepSegments(since: Date) async throws -> [SleepSegment]
+    /// D53: 그 구간의 걸음 수·물 섭취 합. 저장하지 않고 하루 카드를 그릴 때마다 읽는다
+    func dayTotals(in interval: DateInterval) async throws -> HealthDayTotals
 }
 
 struct HealthWeightSample: Equatable {
@@ -47,6 +49,8 @@ final class HealthKitService: HealthKitReading {
     private let bodyFat = HKQuantityType(.bodyFatPercentage)
     private let biologicalSex = HKCharacteristicType(.biologicalSex)
     private let sleep = HKCategoryType(.sleepAnalysis)
+    private let stepCount = HKQuantityType(.stepCount)
+    private let dietaryWater = HKQuantityType(.dietaryWater)
 
     /// Info.plist에 `NSHealthShareUsageDescription`이 없으면 권한 요청 순간 앱이 종료된다.
     /// 키는 빌드 설정 `INFOPLIST_KEY_NSHealthShareUsageDescription`(번역은 `InfoPlist.xcstrings`)에 있다. 키가 빠진 빌드에서는 HealthKit을 쓰지 않는다.
@@ -58,7 +62,7 @@ final class HealthKitService: HealthKitReading {
     func requestReadAuthorization() async throws -> Bool {
         guard isAvailable else { return false }
         // 아직 묻지 않은 종류(D11 체지방률 등)가 있을 때만 시스템 시트가 뜬다
-        try await store.requestAuthorization(toShare: [], read: [bodyMass, leanBodyMass, bodyFat, biologicalSex, HKObjectType.workoutType(), sleep])
+        try await store.requestAuthorization(toShare: [], read: [bodyMass, leanBodyMass, bodyFat, biologicalSex, HKObjectType.workoutType(), sleep, stepCount, dietaryWater])
         // 읽기 권한은 조회 결과로만 알 수 있다 (거부해도 .sharingDenied를 돌려주지 않음)
         return true
     }
@@ -140,6 +144,28 @@ final class HealthKitService: HealthKitReading {
             .map { HealthWeightSample(uuid: $0.uuid, measuredAt: $0.startDate, kilograms: $0.quantity.doubleValue(for: unit)) }
     }
 
+    func dayTotals(in interval: DateInterval) async throws -> HealthDayTotals {
+        guard isAvailable else { return .empty }
+        // 합계 질의는 iPhone과 워치가 같이 센 걸음을 한 번만 센다. 권한이 없거나 기록이 없으면 nil
+        let steps = try? await sum(of: stepCount, unit: .count(), in: interval)
+        let water = try? await sum(of: dietaryWater, unit: .liter(), in: interval)
+        return HealthDayRules.totals(steps: steps ?? nil, waterLiters: water ?? nil)
+    }
+
+    private func sum(of type: HKQuantityType, unit: HKUnit, in interval: DateInterval) async throws -> Double? {
+        let predicate = HKQuery.predicateForSamples(withStart: interval.start, end: interval.end, options: .strictStartDate)
+        return try await withCheckedThrowingContinuation { continuation in
+            let query = HKStatisticsQuery(quantityType: type, quantitySamplePredicate: predicate, options: .cumulativeSum) { _, statistics, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                } else {
+                    continuation.resume(returning: statistics?.sumQuantity()?.doubleValue(for: unit))
+                }
+            }
+            store.execute(query)
+        }
+    }
+
     private func samples(of type: HKSampleType, since: Date) async throws -> [HKSample] {
         let predicate = HKQuery.predicateForSamples(withStart: since, end: nil, options: [])
         let sort = NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: true)
@@ -166,6 +192,9 @@ final class FakeHealthKitService: HealthKitReading {
     var figure: BodyFigure?
     var workoutSamples: [HealthWorkout] = []
     var sleepSamples: [SleepSegment] = []
+    var dayTotalsValue = HealthDayTotals.empty
+
+    func dayTotals(in interval: DateInterval) async throws -> HealthDayTotals { dayTotalsValue }
 
     func requestReadAuthorization() async throws -> Bool { authorized }
 

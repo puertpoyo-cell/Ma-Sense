@@ -69,6 +69,17 @@
 - Apple Watch 시계 화면에 다음 투약까지 남은 날을 둘 수 있습니다.
 ```
 
+### 이번 버전의 새로운 기능 (0.9, 오픈 베타)
+
+```
+- 위젯·Siri로 부위 없이 넣은 기록은 오늘 화면에서 바로 부위를 넣을 수 있습니다.
+- 위젯에서 기록한 뒤 10분 동안 되돌릴 수 있습니다. 잠금 화면 위젯에서도 기록할 수 있습니다.
+- 한 주가 끝나는 저녁에 그 주 기록을 숫자로 한 줄 알려 드립니다.
+- 기록 탭 하루 카드에 건강 앱의 걸음 수와 물 섭취가 숫자로 보입니다.
+- 마선생 말투 설정이 내 기기끼리 맞춰집니다.
+- Apple Watch에서도 Siri로 투약을 기록하고, 시계 화면이 스스로 새로 고쳐집니다.
+```
+
 ### 이번 버전의 새로운 기능 (1.0)
 
 ```
@@ -112,7 +123,7 @@ This app is a personal record-keeping tool for adults with a doctor's prescripti
 
 - It gives no medical advice, diagnosis, dosage recommendation, or treatment suggestions. All health guidance ends with "consult your doctor".
 - No account, no server, no analytics or ad SDKs. Records the user enters are stored on the device and in the user's private iCloud database (CloudKit) so their own devices stay in sync. The developer cannot access them.
-- HealthKit is read-only (body mass, body fat percentage, lean body mass, workouts, sleep) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
+- HealthKit is read-only (body mass, body fat percentage, lean body mass, workouts, sleep, step count, water intake) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
 - Apple Watch app: shows the next scheduled day, logs a dose record, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.
 - In-app purchase: one non-consumable unlocks report PDF export and report themes. Restore is in Settings > Purchase and on the purchase sheet. Recording, reminders, and condition checks are free.
 
@@ -193,7 +204,7 @@ This app is a personal record-keeping tool for adults with a doctor's prescripti
 
 - It gives no medical advice, diagnosis, dosage recommendation, or treatment suggestions. All health guidance ends with "consult your doctor".
 - No account, no server, no analytics or ad SDKs. Records the user enters are stored on the device and in the user's private iCloud database (CloudKit) so their own devices stay in sync. The developer cannot access them.
-- HealthKit is read-only (body mass, body fat percentage, lean body mass, workouts, sleep) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
+- HealthKit is read-only (body mass, body fat percentage, lean body mass, workouts, sleep, step count, water intake) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
 - Apple Watch app: shows the next scheduled day, logs a dose record, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.
 - In-app purchase: one non-consumable unlocks report PDF export and report themes. Restore is in Settings > Purchase and on the purchase sheet. Recording, reminders, and condition checks are free.
 
