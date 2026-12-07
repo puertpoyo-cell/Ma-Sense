@@ -16,6 +16,7 @@
 | `EXPORT_FORMAT.md` | 데이터 내보내기·가져오기 JSON 스키마, 버전·병합 규칙 | Claude Code |
 | `COMPLIANCE.md` | 의료 경계선, 문구 가이드, 면책, App Store 심사 체크리스트, 상표 확인 | 사람 |
 | `MILESTONES.md` | 빌드 순서, 마일스톤별 완료 기준, 작업 분해 | 사람 + Claude Code |
+| `HISTORY.md` | 지금까지 한 일을 한 장으로: 흐름, 버전 표, 겪은 문제, 남은 일 (2026-12-07 정리) | 사람 |
 
 ## 사용 순서
 
