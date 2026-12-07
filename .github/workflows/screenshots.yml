@@ -86,6 +86,15 @@ jobs:
                        summary.packages symptomFlow info info.protein info.clinicPrep sheet.dose.female coach.talk clinic sheet.clinicVisit; do
             shoot "$route" "$route"
           done
+          # 스토어용: 마선생 팝업을 끄고(-coach.frequency off) 화면 전환이 끝나도록 더 기다려 따로 찍는다
+          mkdir -p shots-store
+          for route in today sheet.dose sheet.condition history.dose report sheet.protein; do
+            xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+            xcrun simctl launch "$UDID" "$BUNDLE" -seedSampleData -route "$route" -coach.frequency off -AppleLanguages "(ko)" -AppleLocale ko_KR > /dev/null
+            sleep 12
+            xcrun simctl io "$UDID" screenshot "shots-store/$route.png" > /dev/null
+            echo "captured store $route"
+          done
           # 접근성 최대 글자 크기
           if xcrun simctl ui "$UDID" content_size accessibility-extra-extra-extra-large; then
             for route in today history.habits; do
@@ -101,7 +110,7 @@ jobs:
           sips -g pixelWidth -g pixelHeight shots/today.png
           python3 -m venv .venv-shots
           .venv-shots/bin/pip install --quiet pillow
-          .venv-shots/bin/python scripts/make_store_screenshots.py shots store
+          .venv-shots/bin/python scripts/make_store_screenshots.py shots-store store
 
       - uses: actions/upload-artifact@v4
         with:
@@ -123,4 +132,10 @@ jobs:
             # 한 줄을 길게 해 로그 끝 몇천 줄 안에 모든 장이 들어가게 한다
             base64 -b 3000 -i "shots/$name.jpg"
             echo "=====END $name"
+          done
+          # 스토어용 합성본은 원본 PNG 그대로 (아티팩트를 못 받는 환경에서 내려받기용)
+          for f in store/*.png; do
+            echo "=====STORE $(basename "$f" .png)"
+            base64 -b 3000 -i "$f"
+            echo "=====END $(basename "$f" .png)"
           done

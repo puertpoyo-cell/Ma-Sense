@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """App Store 스크린샷 합성 — 시뮬레이터 캡처 위에 캡션을 얹어 6.9인치 규격(1320x2868)으로 만든다.
 
-screenshots.yml이 찍은 shots/<route>.png를 읽어 store/<순서>-<route>.png를 쓴다.
+screenshots.yml이 찍은 shots-store/<route>.png(마선생 팝업 끔)를 읽어 store/<순서>-<route>.png를 쓴다.
 캡션은 docs/APP_STORE.md 2절 표와 같게 둔다 (바꿀 때 두 곳을 함께). 느낌표·이모지·약물명·감량 수치 없음.
 
 사용: python3 scripts/make_store_screenshots.py <shots 폴더> <출력 폴더> [글꼴 경로]
