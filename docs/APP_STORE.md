@@ -89,6 +89,8 @@
 ## 2. 스크린샷
 
 > 초안 자동 촬영: 커밋 메시지에 `[shots]`를 넣거나 Actions에서 "Screenshots"를 수동 실행하면 macOS 러너가 예시 데이터로 화면별 스크린샷을 찍어 아티팩트 `screenshots`로 올린다 (`.github/workflows/screenshots.yml`, DEBUG 실행 인자 `-route`, `ScreenshotRoute`). 스토어용 최종본은 기기 크기별 규격에 맞춰 사람이 고른다
+>
+> 스토어용 합성 (2026-12-07): 같은 실행이 아래 표의 6장을 골라 캡션을 얹고 6.9인치 규격 1320x2868 PNG로 만들어 아티팩트 `store-screenshots`로 올린다 (`scripts/make_store_screenshots.py`). 시뮬레이터는 Pro Max를 먼저 고른다. 캡션을 바꾸면 이 표와 스크립트의 `SHOTS`를 함께 바꾼다. App Store Connect의 iPhone 6.9인치 칸에 순서대로 올리면 작은 기기는 자동으로 줄여 쓴다. 워치 앱이 있으므로 Apple Watch 스크린샷도 따로 필요하다 (아직 자동 촬영 없음)
 
 예시 데이터로 찍는다: Xcode > Product > Scheme > Edit Scheme > Run > Arguments에 `-seedSampleData`를 넣고, **앱을 지운 뒤** 시뮬레이터에서 실행한다 (빈 저장소일 때만 채운다). 예시 데이터에는 약물명·용량 수치·메모가 없다 (`Masense/App/SampleData.swift`).
 

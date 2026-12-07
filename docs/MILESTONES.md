@@ -499,6 +499,7 @@ main에서 따로 정한 문서 변경 A~E(2026-10-21)를 이 브랜치 문서�
 - [ ] `COMPLIANCE.md` 6 출시 전 확인 전부 — 사람
 - [x] 스크린샷 가이드·예시 데이터 (`docs/APP_STORE.md` 2, `SampleData` + `-seedSampleData`)
 - [ ] 스토어 스크린샷 촬영 (약물명·용량 없음) — 사람
+- [x] 스토어 스크린샷 합성 자동화: `[shots]` 실행이 6장을 캡션 넣어 1320x2868로 (`store-screenshots` 아티팩트, `scripts/make_store_screenshots.py`). 사람은 확인 후 업로드
 - [x] 스토어 설명 초안 (COMPLIANCE 4.5 방향, `docs/APP_STORE.md` 1)
 - [ ] 연령 등급 설문 — 사람 (`docs/APP_STORE.md` 4)
 - [ ] 심사 제출 — 사람 (심사 메모 초안 `docs/APP_STORE.md` 5)

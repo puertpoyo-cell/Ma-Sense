@@ -38,9 +38,10 @@ jobs:
         id: sim
         run: |
           set -euo pipefail
-          # 가장 새 iOS 런타임의 iPhone
-          DEVICE=$(xcrun simctl list devices available -j \
-            | jq -c '[.devices | to_entries | map(select(.key | contains("iOS"))) | sort_by(.key) | last | .value[] | select(.name | startswith("iPhone"))] | first')
+          # 가장 새 iOS 런타임의 iPhone. 스토어 규격(6.9인치 1320x2868)에 맞게 Pro Max를 먼저 고른다
+          PHONES=$(xcrun simctl list devices available -j \
+            | jq -c '[.devices | to_entries | map(select(.key | contains("iOS"))) | sort_by(.key) | last | .value[] | select(.name | startswith("iPhone"))]')
+          DEVICE=$(echo "$PHONES" | jq -c '(map(select(.name | endswith("Pro Max"))) | last) // first')
           echo "Using simulator: $DEVICE"
           echo "udid=$(echo "$DEVICE" | jq -r .udid)" >> "$GITHUB_OUTPUT"
 
@@ -93,10 +94,24 @@ jobs:
             xcrun simctl ui "$UDID" content_size large || true
           fi
 
+      # 스토어용: 6장을 골라 캡션을 얹어 1320x2868로 (scripts/make_store_screenshots.py, docs/APP_STORE.md 2)
+      - name: Compose App Store screenshots
+        run: |
+          set -euo pipefail
+          sips -g pixelWidth -g pixelHeight shots/today.png
+          python3 -m venv .venv-shots
+          .venv-shots/bin/pip install --quiet pillow
+          .venv-shots/bin/python scripts/make_store_screenshots.py shots store
+
       - uses: actions/upload-artifact@v4
         with:
           name: screenshots
           path: shots/*.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-screenshots
+          path: store/*.png
 
       # 아티팩트를 받을 수 없는 환경에서도 볼 수 있게, 줄인 JPEG을 로그에 base64로 남긴다
       - name: Print compressed screenshots
