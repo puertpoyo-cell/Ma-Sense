@@ -46,6 +46,9 @@ struct WatchRootView: View {
             .navigationTitle("watch.title")
             // D51: 시계 화면 컴플리케이션 요약. 열 때와 기록이 바뀔 때
             .task(id: complicationKey) { publishComplication() }
+            #if DEBUG
+            .task { await router.applyScreenshotRoute() }
+            #endif
             .navigationDestination(isPresented: $router.opensDoseLog) {
                 if let prescription = active.first {
                     WatchDoseLogView(prescription: prescription)

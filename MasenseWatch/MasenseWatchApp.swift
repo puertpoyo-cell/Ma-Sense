@@ -53,16 +53,19 @@ final class WatchRouter {
     /// 스토어 스크린샷 `-route watch.coach` (DEBUG)
     var opensCoach = false
 
-    init() {
-        #if DEBUG
-        switch WatchScreenshotRoute.current {
-        case .doseLog?: opensDoseLog = true
-        case .condition?: opensCondition = true
-        case .coach?: opensCoach = true
-        default: break
+    #if DEBUG
+    /// 스토어 스크린샷 `-route watch.*`: 첫 화면이 그려진 뒤 그 화면으로 민다
+    @MainActor func applyScreenshotRoute() async {
+        guard let route = WatchScreenshotRoute.current, route != .root else { return }
+        try? await Task.sleep(for: .seconds(1))
+        switch route {
+        case .doseLog: opensDoseLog = true
+        case .condition: opensCondition = true
+        case .coach: opensCoach = true
+        case .root: break
         }
-        #endif
     }
+    #endif
 }
 
 final class WatchAppDelegate: NSObject, WKApplicationDelegate, UNUserNotificationCenterDelegate {

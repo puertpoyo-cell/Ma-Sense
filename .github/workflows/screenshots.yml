@@ -172,14 +172,15 @@ jobs:
           BUNDLE=com.masense.app.watchkitapp
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl status_bar "$UDID" override --time "9:41" || true
+          xcrun simctl status_bar "$UDID" override --time "9:41" || echo "watch status bar override not supported"
           xcrun simctl install "$UDID" build-watch/Debug-watchsimulator/MasenseWatch.app
           mkdir -p watch
           n=1
           for route in watch.root watch.doseLog watch.condition watch.coach; do
             xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
             xcrun simctl launch "$UDID" "$BUNDLE" -seedSampleData -route "$route" -AppleLanguages "(ko)" -AppleLocale ko_KR > /dev/null
-            sleep 10
+            # 워치는 다시 띄울 때 첫 화면이 늦게 그려진다 (10초에서는 시작 아이콘만 찍혔음)
+            sleep 25
             xcrun simctl io "$UDID" screenshot "watch/0$n-$route.png" > /dev/null
             echo "captured watch $route"
             n=$((n + 1))
