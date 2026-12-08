@@ -139,3 +139,62 @@ jobs:
             base64 -b 3000 -i "$f"
             echo "=====END $(basename "$f" .png)"
           done
+
+      # Apple Watch 스토어 스크린샷 (워치 앱이 있으면 필요). 한 가지 크기만 올리면 된다.
+      # 예시 데이터는 워치 DEBUG 실행 인자 -seedSampleData -route watch.* (MasenseWatch/WatchSampleData.swift)
+      - name: Pick a watch simulator
+        id: watch
+        run: |
+          set -euo pipefail
+          WATCHES=$(xcrun simctl list devices available -j \
+            | jq -c '[.devices | to_entries | map(select(.key | contains("watchOS"))) | sort_by(.key) | last | .value[]? | select(.name | startswith("Apple Watch"))]')
+          DEVICE=$(echo "$WATCHES" | jq -c '(map(select(.name | contains("Ultra"))) | last) // (map(select(.name | contains("46mm"))) | last) // first')
+          echo "Using watch simulator: $DEVICE"
+          echo "udid=$(echo "$DEVICE" | jq -r .udid)" >> "$GITHUB_OUTPUT"
+
+      - name: Build watch app (Debug, simulator)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project Masense.xcodeproj \
+            -target MasenseWatch \
+            -configuration Debug \
+            -sdk watchsimulator \
+            -quiet \
+            SYMROOT="$PWD/build-watch" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Capture watch screens
+        run: |
+          set -euo pipefail
+          UDID=${{ steps.watch.outputs.udid }}
+          BUNDLE=com.masense.app.watchkitapp
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" || true
+          xcrun simctl install "$UDID" build-watch/Debug-watchsimulator/MasenseWatch.app
+          mkdir -p watch
+          n=1
+          for route in watch.root watch.doseLog watch.condition watch.coach; do
+            xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+            xcrun simctl launch "$UDID" "$BUNDLE" -seedSampleData -route "$route" -AppleLanguages "(ko)" -AppleLocale ko_KR > /dev/null
+            sleep 10
+            xcrun simctl io "$UDID" screenshot "watch/0$n-$route.png" > /dev/null
+            echo "captured watch $route"
+            n=$((n + 1))
+          done
+          sips -g pixelWidth -g pixelHeight watch/01-watch.root.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-screenshots
+          path: watch/*.png
+
+      - name: Print watch screenshots
+        run: |
+          for f in watch/*.png; do
+            echo "=====WATCH $(basename "$f" .png)"
+            base64 -b 3000 -i "$f"
+            echo "=====END $(basename "$f" .png)"
+          done

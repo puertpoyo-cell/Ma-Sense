@@ -84,6 +84,8 @@ struct HistoryListView: View {
         }
         .midnightBackground()
         .navigationTitle("history.byType")
+        // 큰 제목이 첫 줄 구분 버튼(TimelineView 안 List)과 겹쳐 보여서 다른 기록 하위 화면처럼 한 줄 제목으로
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if segment == .weight {
                 ToolbarItem(placement: .topBarTrailing) {

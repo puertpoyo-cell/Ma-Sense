@@ -51,6 +51,9 @@ struct WatchRootView: View {
                     WatchDoseLogView(prescription: prescription)
                 }
             }
+            .navigationDestination(isPresented: $router.opensCoach) {
+                WatchCoachView()
+            }
             .navigationDestination(isPresented: $router.opensCondition) {
                 if let open = openCondition(now: .now) {
                     WatchConditionView(dose: open.dose, window: open.window)

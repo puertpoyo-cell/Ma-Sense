@@ -26,6 +26,10 @@ enum WatchStore {
     static let shared = make()
 
     static func make() -> ModelContainer {
+        #if DEBUG
+        // 스토어 스크린샷: iCloud를 열지 않고 예시 데이터로 (WatchSampleData)
+        if WatchScreenshotRoute.seedsSampleData, let sample = WatchSampleData.container(models: models) { return sample }
+        #endif
         let schema = Schema(models)
         let cloud = ModelConfiguration("MasenseWatch", schema: schema, cloudKitDatabase: .private(AppConfig.cloudKitContainer))
         if let container = try? ModelContainer(for: schema, configurations: cloud) { return container }
@@ -46,6 +50,19 @@ final class WatchRouter {
     var opensDoseLog = false
     /// D51 컨디션 알림에서
     var opensCondition = false
+    /// 스토어 스크린샷 `-route watch.coach` (DEBUG)
+    var opensCoach = false
+
+    init() {
+        #if DEBUG
+        switch WatchScreenshotRoute.current {
+        case .doseLog?: opensDoseLog = true
+        case .condition?: opensCondition = true
+        case .coach?: opensCoach = true
+        default: break
+        }
+        #endif
+    }
 }
 
 final class WatchAppDelegate: NSObject, WKApplicationDelegate, UNUserNotificationCenterDelegate {
