@@ -501,7 +501,7 @@ main에서 따로 정한 문서 변경 A~E(2026-10-21)를 이 브랜치 문서�
 - [ ] 스토어 스크린샷 촬영 (약물명·용량 없음) — 사람
 - [x] 스토어 스크린샷 합성 자동화: `[shots]` 실행이 6장을 캡션 넣어 1320x2868로 (`store-screenshots` 아티팩트, `scripts/make_store_screenshots.py`). 사람은 확인 후 업로드
 - [x] Apple Watch 스토어 스크린샷 4장 자동 촬영 (`watch-screenshots`, 워치 DEBUG 예시 데이터). 기록 탭 종류별 보기 제목을 한 줄로 (큰 제목이 구분 버튼과 겹침)
-- [x] 워치 고침: 컨디션 체크 강도가 `severity.0`처럼 키로 보이던 것(보간된 LocalizedStringKey), 첫 화면 목적지를 하나(`WatchRouter.destination`)로 모음 — `isPresented` 여러 개일 때 시뮬레이터에서 마지막 것만 열림. **실기기 확인: 워치에서 투약 알림을 눌러 투약 기록이 열리는지**
+- [x] 워치 고침: 컨디션 체크 강도가 `severity.0`처럼 키로 보이던 것(보간된 LocalizedStringKey), 첫 화면 목적지를 하나(`WatchRouter.destination`)로 모음 — `isPresented` 여러 개일 때 시뮬레이터에서 마지막 것만 열림. 실기기 확인 완료 (2026-12-08 사람 "워치테스트완료")
 - [x] 스토어 설명 초안 (COMPLIANCE 4.5 방향, `docs/APP_STORE.md` 1)
 - [ ] 연령 등급 설문 — 사람 (`docs/APP_STORE.md` 4)
 - [ ] 심사 제출 — 사람 (심사 메모 초안 `docs/APP_STORE.md` 5)
