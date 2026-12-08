@@ -43,15 +43,21 @@ enum WatchStore {
     }
 }
 
+/// 첫 화면에서 미는 화면. 한 번에 하나라 `navigationDestination(item:)` 하나로 받는다
+/// (같은 화면에 `isPresented` 목적지를 여러 개 두었을 때 시뮬레이터에서 마지막 것만 열렸다. 알림의 "투약 기록"도 같은 길이었다)
+enum WatchDestination: Hashable {
+    case doseLog
+    /// D51 컨디션 알림에서
+    case condition
+    /// 스토어 스크린샷 `-route watch.coach` (DEBUG)
+    case coach
+}
+
 /// 알림에서 들어온 곳
 @Observable
 final class WatchRouter {
     static let shared = WatchRouter()
-    var opensDoseLog = false
-    /// D51 컨디션 알림에서
-    var opensCondition = false
-    /// 스토어 스크린샷 `-route watch.coach` (DEBUG)
-    var opensCoach = false
+    var destination: WatchDestination?
 
     #if DEBUG
     /// 스토어 스크린샷 `-route watch.*`: 첫 화면이 그려진 뒤 그 화면으로 민다
@@ -59,9 +65,9 @@ final class WatchRouter {
         guard let route = WatchScreenshotRoute.current, route != .root else { return }
         try? await Task.sleep(for: .seconds(1))
         switch route {
-        case .doseLog: opensDoseLog = true
-        case .condition: opensCondition = true
-        case .coach: opensCoach = true
+        case .doseLog: destination = .doseLog
+        case .condition: destination = .condition
+        case .coach: destination = .coach
         case .root: break
         }
     }
@@ -101,9 +107,9 @@ final class WatchAppDelegate: NSObject, WKApplicationDelegate, UNUserNotificatio
         let action = response.actionIdentifier == UNNotificationDefaultActionIdentifier ? NotificationActions.defaultAction : response.actionIdentifier
         switch NotificationActions.response(action: action, category: category) {
         case .open(.logDose)?:
-            await MainActor.run { WatchRouter.shared.opensDoseLog = true }
+            await MainActor.run { WatchRouter.shared.destination = .doseLog }
         case .open(.conditionCheck)?:
-            await MainActor.run { WatchRouter.shared.opensCondition = true }
+            await MainActor.run { WatchRouter.shared.destination = .condition }
         default:
             break
         }

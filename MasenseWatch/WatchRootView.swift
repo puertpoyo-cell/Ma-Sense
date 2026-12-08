@@ -49,17 +49,18 @@ struct WatchRootView: View {
             #if DEBUG
             .task { await router.applyScreenshotRoute() }
             #endif
-            .navigationDestination(isPresented: $router.opensDoseLog) {
-                if let prescription = active.first {
-                    WatchDoseLogView(prescription: prescription)
-                }
-            }
-            .navigationDestination(isPresented: $router.opensCoach) {
-                WatchCoachView()
-            }
-            .navigationDestination(isPresented: $router.opensCondition) {
-                if let open = openCondition(now: .now) {
-                    WatchConditionView(dose: open.dose, window: open.window)
+            .navigationDestination(item: $router.destination) { destination in
+                switch destination {
+                case .doseLog:
+                    if let prescription = active.first {
+                        WatchDoseLogView(prescription: prescription)
+                    }
+                case .condition:
+                    if let open = openCondition(now: .now) {
+                        WatchConditionView(dose: open.dose, window: open.window)
+                    }
+                case .coach:
+                    WatchCoachView()
                 }
             }
         }

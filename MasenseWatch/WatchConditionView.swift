@@ -28,12 +28,12 @@ struct WatchConditionView: View {
                         HStack {
                             Text(verbatim: symptom.localizedName)
                             Spacer()
-                            Text(LocalizedStringKey("severity.\(value)"))
+                            Text(verbatim: L10n.string("severity." + String(value)))
                                 .font(.caption)
                                 .foregroundStyle(value == 0 ? .secondary : .primary)
                         }
                     }
-                    .accessibilityValue(Text(LocalizedStringKey("severity.\(value)")))
+                    .accessibilityValue(Text(verbatim: L10n.string("severity." + String(value))))
                 }
             } header: {
                 Text("condition.symptoms")
