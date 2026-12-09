@@ -15300,6 +15300,40 @@
         }
       }
     },
+    "settings.info.feedback.copied %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The address %@ has been copied. Paste it into your mail app to send."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "받는 주소 %@를 복사했습니다. 쓰시는 메일 앱에 붙여 넣어 보내 주세요."
+          }
+        }
+      }
+    },
+    "settings.info.feedback.noMail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail could not be opened"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메일 앱을 열 수 없습니다"
+          }
+        }
+      }
+    },
     "settings.info.none": {
       "extractionState": "manual",
       "localizations": {
@@ -18577,6 +18611,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "일반 건강관리 정보이며 개인 맞춤 운동 처방이 아닙니다. 몸 상태에 맞는 운동 종류와 강도는 의사와 상의하세요."
+          }
+        }
+      }
+    },
+    "today.schedule.nextClinic %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next visit %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 진료 %@"
           }
         }
       }

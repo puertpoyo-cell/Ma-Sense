@@ -76,6 +76,8 @@ private struct SettingsForm: View {
     /// R29 쉬는 기간 (D54)
     @Query(sort: \TreatmentPause.startDate) private var pauses: [TreatmentPause]
     @State private var confirmsPause = false
+    /// B4 메일 앱이 없을 때 주소를 복사했다고 알린다
+    @State private var showsMailFallback = false
     @State private var confirmsDelete = false
     @State private var confirmsDeleteAgain = false
     @State private var importsFile = false
@@ -146,6 +148,11 @@ private struct SettingsForm: View {
         .fileImporter(isPresented: $importsFile, allowedContentTypes: [.masenseExport, .json]) { selection in
             readImportFile(selection)
         }
+        .alert("settings.info.feedback.noMail", isPresented: $showsMailFallback) {
+            Button("action.ok") {}
+        } message: {
+            Text("settings.info.feedback.copied \(AppConfig.feedbackEmail)")
+        }
         .alert("import.error.title", isPresented: showsImportError) {
             Button("action.ok") {}
         } message: {
@@ -168,6 +175,44 @@ private struct SettingsForm: View {
         } message: {
             Text("settings.data.deleteAll.message")
         }
+    }
+
+    // MARK: 의견 보내기 (B4)
+
+    /// 메일 본문 아래에 기기 모델 식별자("iPhone17,1")·언어·글자 크기·iCloud 상태를 채운다. 건강 기록은 넣지 않는다.
+    /// 메일 앱이 없으면 주소를 복사하고 알린다
+    private func sendFeedback() {
+        guard let url = AppConfig.feedbackMailURL(
+            device: Self.deviceModelIdentifier,
+            systemVersion: UIDevice.current.systemVersion,
+            details: feedbackDetails
+        ) else { return }
+        openURL(url) { accepted in
+            if !accepted {
+                UIPasteboard.general.string = AppConfig.feedbackEmail
+                showsMailFallback = true
+            }
+        }
+    }
+
+    private var feedbackDetails: [String] {
+        let language = Locale.preferredLanguages.first ?? Locale.current.identifier
+        let region = Locale.current.region?.identifier ?? "-"
+        let textSize = UIApplication.shared.preferredContentSizeCategory.rawValue
+            .replacingOccurrences(of: "UICTContentSizeCategory", with: "")
+        let iCloud = AppConfig.cloudSyncActive ? "on" : (AppConfig.cloudSyncFailure == nil ? "off" : "failed")
+        return ["\(language) · \(region) · text \(textSize) · iCloud \(iCloud)"]
+    }
+
+    /// "iPhone17,1" 같은 하드웨어 식별자. 시뮬레이터면 흉내 내는 기기
+    static var deviceModelIdentifier: String {
+        if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] { return simulated }
+        var info = utsname()
+        uname(&info)
+        let identifier = withUnsafeBytes(of: &info.machine) { buffer in
+            String(decoding: buffer.prefix { $0 != 0 }, as: UTF8.self)
+        }
+        return identifier.isEmpty ? UIDevice.current.model : identifier
     }
 
     // MARK: 처방
@@ -722,11 +767,7 @@ private struct SettingsForm: View {
                 Link("settings.info.privacy", destination: url)
             }
             // D40 오픈 베타: 의견은 TestFlight 스크린샷 피드백 또는 메일
-            Button("settings.info.feedback") {
-                if let url = AppConfig.feedbackMailURL(device: UIDevice.current.model, systemVersion: UIDevice.current.systemVersion) {
-                    openURL(url)
-                }
-            }
+            Button("settings.info.feedback", action: sendFeedback)
             Button("settings.info.roleNotice") { sheet = .roleNotice }
             // 출처 있는 일반 정보 카드 (D9)
             NavigationLink("info.title") { InfoListView() }

@@ -62,6 +62,14 @@ struct FeedbackMailTests {
         #expect(subject.contains(AppConfig.appVersionWithBuild))
         #expect(body.contains("iPhone") && body.contains("27.1"))
     }
+
+    /// B4: 환경 정보 줄이 본문 아래에 붙는다 (건강 기록은 넣지 않는다)
+    @Test func feedbackMailAppendsDeviceDetails() throws {
+        let url = try #require(AppConfig.feedbackMailURL(device: "iPhone17,1", systemVersion: "27.1", details: ["ko-KR · KR · text L · iCloud on"]))
+        let components = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false))
+        let body = components.queryItems?.first { $0.name == "body" }?.value ?? ""
+        #expect(body.hasSuffix("iPhone17,1 · iOS 27.1 · 마선생 \(AppConfig.appVersionWithBuild)\nko-KR · KR · text L · iCloud on"))
+    }
 }
 
 // D48 오픈 베타 동안 무료

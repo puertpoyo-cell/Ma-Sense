@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftData
 import SwiftUI
 
@@ -50,6 +51,8 @@ struct TodayView: View {
     @Environment(\.calendar) private var calendar
     @Environment(\.router) private var router
     @Environment(\.coach) private var coach
+    /// B3 평가 요청 (R33)
+    @Environment(\.requestReview) private var requestReview
     @Query(filter: #Predicate<Prescription> { $0.isActive })
     private var activePrescriptions: [Prescription]
     /// 처방 구간 색 자리 계산용 (R13-2)
@@ -162,6 +165,19 @@ struct TodayView: View {
         }
         .recordedToast(isPresented: $showsToast)
         .task { await syncHealthIfAuthorized() }
+        .task { await requestReviewIfDue() }
+    }
+
+    /// R33 (B3): 첫 리포트를 내보낸 다음 날부터 오늘 화면을 열 때 한 번. 화면이 자리 잡은 뒤, 시트가 없을 때만
+    private func requestReviewIfDue() async {
+        #if DEBUG
+        if ScreenshotRoute.current != nil { return }
+        #endif
+        try? await Task.sleep(for: .seconds(2))
+        guard !Task.isCancelled, sheet == nil, router.pending == nil else { return }
+        if ReviewPromptService.consumeIfDue(calendar: calendar) {
+            requestReview()
+        }
     }
 
     /// D45 가장 최근 투약 기록 (취소 제외, 모든 처방)
@@ -262,6 +278,7 @@ struct TodayView: View {
             scheduleDate: model.scheduleDate,
             usedDoses: model.usedDoses,
             totalDoses: model.totalDoses,
+            nextClinicDate: model.upcomingClinicDate,
             onLogDose: { sheet = .dose },
             onEnterPrescription: { sheet = .prescription },
             onEditSchedule: prescription == nil ? nil : { sheet = .schedule },

@@ -9,14 +9,16 @@ enum AppConfig {
     /// D40 오픈 베타 의견 이메일 (처리방침 10과 같은 주소). 설정 > 정보 "의견 보내기"
     static let feedbackEmail = "puertpoyo@gmail.com"
 
-    /// 설정 > 정보 "의견 보내기" 메일 주소. 제목에 버전·빌드, 본문에 기기·OS를 미리 채운다 (어느 빌드인지 묻지 않게)
-    static func feedbackMailURL(device: String, systemVersion: String) -> URL? {
+    /// 설정 > 정보 "의견 보내기" 메일 주소. 제목에 버전·빌드, 본문 아래에 기기·OS·환경을 미리 채운다 (어느 빌드·기기인지 묻지 않게).
+    /// B4: `details`는 기기 모델 식별자·언어·글자 크기·iCloud 상태 같은 환경 정보만. 건강 기록은 절대 넣지 않는다
+    static func feedbackMailURL(device: String, systemVersion: String, details: [String] = []) -> URL? {
         var components = URLComponents()
         components.scheme = "mailto"
         components.path = feedbackEmail
+        let footer = (["\(device) · iOS \(systemVersion) · 마선생 \(appVersionWithBuild)"] + details).joined(separator: "\n")
         components.queryItems = [
             URLQueryItem(name: "subject", value: "마선생 의견 \(appVersionWithBuild)"),
-            URLQueryItem(name: "body", value: "\n\n---\n\(device) · iOS \(systemVersion) · 마선생 \(appVersionWithBuild)"),
+            URLQueryItem(name: "body", value: "\n\n---\n\(footer)"),
         ]
         return components.url
     }

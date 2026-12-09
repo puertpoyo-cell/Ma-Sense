@@ -7,6 +7,8 @@ struct CountdownHero: View {
     let scheduleDate: Date?
     let usedDoses: Int?
     let totalDoses: Int?
+    /// B5: 예정 시간 칸 아래 "다음 진료" 한 줄 (오늘 이후 진료일이 있을 때만)
+    var nextClinicDate: Date?
     var onLogDose: () -> Void = {}
     var onEnterPrescription: () -> Void = {}
     /// D45 예정 시간 칸을 눌러 요일·시각 바꾸기
@@ -173,16 +175,31 @@ struct CountdownHero: View {
         BlueprintCell("today.cell.schedule") {
             VStack(alignment: .trailing, spacing: Spacing.s1) {
                 if let scheduleDate {
-                    // "금요일 오후 8:00". 요일과 시각을 한 포맷으로 묶으면 한국어에서 "(금요일)"처럼 괄호가 붙는다
+                    // B5: 칸 위쪽이 비지 않게 날짜를 크게, 그 아래 "수요일 오후 8:00".
+                    // 요일과 시각을 한 포맷으로 묶으면 한국어에서 "(금요일)"처럼 괄호가 붙어 따로 만든다
+                    Text(verbatim: scheduleDate.formatted(.dateTime.month(.wide).day()))
+                        .font(Typography.title)
+                        .monospacedDigit()
+                        .foregroundStyle(Color.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                     Text(verbatim: scheduleDate.formatted(.dateTime.weekday(.wide)) + " " + scheduleDate.formatted(date: .omitted, time: .shortened))
                         .font(Typography.label)
                         .foregroundStyle(Color.ink)
                         .multilineTextAlignment(.trailing)
                 }
+                if let nextClinicDate {
+                    Text("today.schedule.nextClinic \(nextClinicDate.formatted(.dateTime.month(.wide).day()))")
+                        .font(Typography.caption)
+                        .foregroundStyle(Color.inkSecondary)
+                        .multilineTextAlignment(.trailing)
+                        .padding(.top, Spacing.s1)
+                }
                 if editable {
                     Label("schedule.cell.change", systemImage: "calendar.badge.clock")
                         .font(Typography.caption)
                         .foregroundStyle(Color.accent)
+                        .padding(.top, Spacing.s1)
                 }
             }
         }

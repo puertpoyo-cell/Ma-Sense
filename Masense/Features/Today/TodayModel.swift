@@ -70,6 +70,8 @@ struct TodayModel: Equatable {
     /// 스파크라인 투약일 눈금
     let doseDatesInSeries: [Date]
     let clinicDate: Date?
+    /// B5: 카운트다운 카드 예정 시간 칸에 한 줄로. 오늘이나 그 뒤 진료일만 (지난 날짜는 nil)
+    let upcomingClinicDate: Date?
     let daily: DailyCycle
     /// R8. 표시는 출처가 정해졌을 때만 (AppConfig.paceGuideSource)
     let paceNotice: PaceNotice?
@@ -199,6 +201,7 @@ struct TodayModel: Equatable {
             scheduleDate = nil
             conditionPrompt = nil
             clinicDate = nil
+            upcomingClinicDate = nil
             backfillCount = 0
             pens = nil
             exhaustionDate = nil
@@ -218,6 +221,7 @@ struct TodayModel: Equatable {
             .first
             .map { ConditionPrompt(doseID: $0.dose.id, window: $0.window) }
         clinicDate = Self.clinicDateToShow(p.nextClinicDate, now: now, calendar: calendar)
+        upcomingClinicDate = p.nextClinicDate.flatMap { Self.daysBetween(now, $0, calendar: calendar) >= 0 ? $0 : nil }
 
         let cycles = CycleRules.cycles(for: p, doses: doses, now: now, until: .distantFuture, calendar: calendar)
         switch CycleRules.nextDose(cycles: cycles, doses: doses, now: now, pauses: p.pauses) {

@@ -242,6 +242,8 @@ struct ReportView: View {
                     Text("report.export")
                 }
                 .buttonStyle(.primary)
+                // B3: 첫 내보내기를 남겨 다음 날 한 번 평가를 묻는다 (R33)
+                .simultaneousGesture(TapGesture().onEnded { ReviewPromptService.noteReportExported() })
             } else {
                 PrimaryButton("report.export") {}
                     .disabled(true)

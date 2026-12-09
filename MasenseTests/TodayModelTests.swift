@@ -93,6 +93,15 @@ struct TodayModelTests {
         #expect(model(prescription(clinic: clinic), now: TestCalendar.date(2026, 10, 29, 9)).clinicDate == nil)
     }
 
+    /// B5: 카운트다운 카드의 "다음 진료"는 7일 창과 상관없이 오늘·이후 진료일이면 보이고, 지나면 숨는다
+    @Test func upcomingClinicDateForCountdownCard() {
+        let clinic = TestCalendar.date(2026, 11, 20, 10)
+        #expect(model(prescription(clinic: clinic), now: TestCalendar.date(2026, 10, 21, 9)).upcomingClinicDate == clinic)
+        #expect(model(prescription(clinic: clinic), now: TestCalendar.date(2026, 11, 20, 18)).upcomingClinicDate == clinic)
+        #expect(model(prescription(clinic: clinic), now: TestCalendar.date(2026, 11, 21, 9)).upcomingClinicDate == nil)
+        #expect(model(prescription(), now: TestCalendar.date(2026, 10, 21, 9)).upcomingClinicDate == nil)
+    }
+
     @Test func weightSeriesAndDoseTicks() {
         let weights = [
             WeightSampleSnapshot(measuredAt: TestCalendar.date(2026, 10, 5, 8), kilograms: 82),

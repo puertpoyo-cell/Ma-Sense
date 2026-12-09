@@ -390,6 +390,114 @@ struct SchemaTests {
         #expect(prescription.snapshot.pauses.first?.end == TestCalendar.date(2026, 11, 9, 9))
     }
 
+    /// A9 (1.0 출시 전): 첫 베타(V1, 1.0.0) 저장소에 모든 종류의 기록이 있을 때 지금 스키마로 한 번에 아홉 단계를 넘어와도
+    /// 하나도 빠지지 않고, 넘어온 저장소에 쉬는 기간(V10)을 더해 저장한 뒤 다시 열어도(두 번째 실행) 그대로다
+    @Test func schemaV1StoreWithEveryRecordSurvivesFullChainAndReopen() throws {
+        let (directory, url) = try diskStore()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let day = { (d: Int) in TestCalendar.date(2026, 10, d, 20) }
+
+        try autoreleasepool {
+            let schema = Schema(versionedSchema: SchemaV1.self)
+            let v1 = try ModelContainer(
+                for: schema,
+                configurations: [ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)]
+            )
+            let context = v1.mainContext
+            let settings = SchemaV1.UserSettings()
+            settings.hasAcceptedRoleNotice = true
+            settings.hasConfirmedAdult = true
+            settings.eveningReminderHour = 21
+            settings.reportDefaultPeriod = "weeks:4"
+            context.insert(settings)
+            let prescription = SchemaV1.Prescription()
+            prescription.startDate = TestCalendar.date(2026, 10, 1, 9)
+            prescription.penCount = 4
+            prescription.dosesPerPen = 1
+            prescription.doseLabel = "메모"
+            prescription.nextClinicDate = TestCalendar.date(2026, 10, 29, 10)
+            context.insert(prescription)
+            var lastDose: SchemaV1.Dose?
+            for (index, d) in [1, 8, 15].enumerated() {
+                let dose = SchemaV1.Dose()
+                dose.administeredAt = day(d)
+                dose.scheduledFor = day(d)
+                dose.siteRaw = index == 1 ? "thighLeft" : "abdomenUpperRight"
+                dose.sequence = index + 1
+                dose.note = index == 2 ? "왼쪽" : nil
+                context.insert(dose)
+                dose.prescription = prescription
+                lastDose = dose
+            }
+            let check = SchemaV1.ConditionCheck()
+            check.checkedAt = day(17)
+            check.windowRaw = "h48"
+            check.symptoms = [SymptomEntry(symptom: .nausea, severity: 1)]
+            check.appetiteRaw = "reduced"
+            context.insert(check)
+            check.dose = lastDose
+            let weight = SchemaV1.WeightSample()
+            weight.measuredAt = day(16)
+            weight.kilograms = 80.2
+            weight.leanBodyMassKg = 55.5
+            context.insert(weight)
+            let habit = SchemaV1.HabitCheck()
+            habit.date = TestCalendar.date(2026, 10, 16)
+            habit.water = true
+            habit.sleep = true
+            context.insert(habit)
+            context.insert(ProteinEntry(date: TestCalendar.date(2026, 10, 16), meal: .lunch, foods: [.tofu], estimatedGrams: 12))
+            context.insert(StrengthSession(startedAt: day(16), durationMinutes: 25, kind: .walk, intensity: .light, source: .manual))
+            try context.save()
+        }
+
+        // 첫 실행: V1 → V10
+        let migratedURL = try copyStore(url, in: directory)
+        try autoreleasepool {
+            let container = try ModelContainer.masense(url: migratedURL)
+            let context = container.mainContext
+            let settings = try #require(try context.fetch(FetchDescriptor<UserSettings>()).first)
+            #expect(settings.hasAcceptedRoleNotice && settings.hasConfirmedAdult)
+            #expect(settings.eveningReminderHour == 21)
+            #expect(settings.reportDefaultPeriod == "weeks:4")
+            #expect(settings.heightCm == nil)
+            let prescription = try #require(try context.fetch(FetchDescriptor<Prescription>()).first)
+            #expect(prescription.doseLabel == "메모")
+            #expect(prescription.nextClinicDate == TestCalendar.date(2026, 10, 29, 10))
+            #expect(prescription.doses.map(\.sequence).sorted() == [1, 2, 3])
+            #expect(prescription.remainingDoses == 1)
+            let third = try #require(prescription.doses.first { $0.sequence == 3 })
+            #expect(third.note == "왼쪽")
+            #expect(third.conditionChecks.first?.symptoms == [SymptomEntry(symptom: .nausea, severity: 1)])
+            #expect(third.conditionChecks.first?.appetite == .reduced)
+            #expect(prescription.doses.first { $0.sequence == 2 }?.site == .thighLeft)
+            let weight = try #require(try context.fetch(FetchDescriptor<WeightSample>()).first)
+            #expect(weight.kilograms == 80.2)
+            #expect(weight.leanBodyMassKg == 55.5)
+            let habit = try #require(try context.fetch(FetchDescriptor<HabitCheck>()).first)
+            #expect(habit.water && habit.sleep && !habit.fiber)
+            #expect(try context.fetch(FetchDescriptor<ProteinEntry>()).first?.estimatedGrams == 12)
+            #expect(try context.fetch(FetchDescriptor<StrengthSession>()).first?.durationMinutes == 25)
+            #expect(try context.fetch(FetchDescriptor<ClinicQuestion>()).isEmpty)
+            #expect(try context.fetch(FetchDescriptor<PenSupply>()).isEmpty)
+            #expect(try context.fetch(FetchDescriptor<TreatmentPause>()).isEmpty)
+
+            TreatmentPause.start(in: context, now: TestCalendar.date(2026, 10, 20, 9), endsTreatment: false)
+            settings.heightCm = 170
+            try context.save()
+        }
+
+        // 두 번째 실행: 이미 V10인 저장소를 다시 연다
+        let container = try ModelContainer.masense(url: copyStore(migratedURL, in: directory, name: "Reopened.store"))
+        let context = container.mainContext
+        #expect(try context.fetch(FetchDescriptor<Dose>()).count == 3)
+        #expect(try context.fetch(FetchDescriptor<ConditionCheck>()).count == 1)
+        #expect(try context.fetch(FetchDescriptor<UserSettings>()).first?.heightCm == 170)
+        #expect(TreatmentPause.active(in: context, now: TestCalendar.date(2026, 10, 21)) != nil)
+        let prescription = try #require(try context.fetch(FetchDescriptor<Prescription>()).first)
+        #expect(prescription.snapshot.pauses.count == 1)
+    }
+
     /// D34: CloudKit 규칙 — 모든 관계가 옵셔널 (빌드 33 실기기 오류 134060의 원인)
     @Test func allRelationshipsAreOptionalForCloudKit() throws {
         let container = try ModelContainer.masense(inMemory: true)
@@ -402,8 +510,8 @@ struct SchemaTests {
 
     /// 이전 버전 컨테이너가 아직 파일을 붙잡고 있으면 같은 파일의 이전(migration)이 독점 잠금을 기다리다 멈출 수 있다.
     /// 저장한 파일(본 파일·-wal·-shm)을 새 위치로 복사해 그 사본을 연다 (앱에서는 컨테이너가 하나라 해당 없음)
-    private func copyStore(_ url: URL, in directory: URL) throws -> URL {
-        let migratedURL = directory.appendingPathComponent("Migrated.store")
+    private func copyStore(_ url: URL, in directory: URL, name: String = "Migrated.store") throws -> URL {
+        let migratedURL = directory.appendingPathComponent(name)
         for suffix in StoreLocation.fileSuffixes {
             let source = URL(fileURLWithPath: url.path + suffix)
             if FileManager.default.fileExists(atPath: source.path) {

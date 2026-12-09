@@ -421,6 +421,13 @@ func history(of itemKey: String, in results: [LabResultSnapshot]) -> [LabResultS
 - 주는 달력 firstWeekday부터 7일. 날마다 투약(취소 제외)·진료·컨디션·체중·단백질·운동 기록이 있는지만. 많고 적음·연속일 없음
 - N-E1 월 보기: `monthGrid`는 그 달을 주 단위 7칸으로, 그 달이 아닌 칸은 nil. 투약일만 표시
 
+## R33. App Store 평가 요청 (D55 B3, 2026-12-09)
+
+- 리포트 내보내기(공유 버튼)를 처음 누른 시각을 기기에 남긴다 (UserDefaults, 스키마·iCloud 아님)
+- 그 달력 날짜가 지난 뒤 오늘 화면을 열면 2초 뒤 한 번 `RequestReviewAction`. 시트가 열려 있거나 알림에서 들어온 길이면 다음 기회로
+- 한 번 물었으면 다시 묻지 않는다 (시스템도 1년 3회로 제한). 기록 직후·체중 화면·결제 화면에서는 묻지 않는다. 보상·연속 기록과 엮지 않는다 (COMPLIANCE 2.1-4)
+- `ReviewPromptRules.shouldRequest`, `ReviewPromptService`
+
 ## R32. 마선생 알림 (D47, 2026-11-09 사람 결정)
 
 ```swift

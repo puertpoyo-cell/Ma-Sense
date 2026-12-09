@@ -187,6 +187,7 @@
 				Services/NotificationService.swift,
 				Services/RecordUndo.swift,
 				Services/ReportRenderer.swift,
+				Services/ReviewPromptService.swift,
 				Services/StoreService.swift,
 				Services/SyncMergeService.swift,
 				Services/TextRecognitionService.swift,
