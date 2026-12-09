@@ -432,7 +432,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "There are %lld weeks without a record between the prescription start and your first entry. If you took doses before using this app, you can log them at once."
+            "value": "There are %#@arg1@ without a record between the prescription start and your first entry. If you took doses before using this app, you can log them at once."
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg week"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg weeks"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -534,7 +556,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld weeks without a record"
+            "value": "%#@arg1@ without a record"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg week"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg weeks"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -704,7 +748,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld packages"
+            "value": "%#@arg1@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg package"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg packages"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -738,7 +804,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld packages received"
+            "value": "%#@arg1@ received"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg package"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg packages"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -789,7 +877,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld questions to ask"
+            "value": "%#@arg1@ to ask"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg question"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg questions"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -1571,7 +1681,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Filled %lld results. Please check them against the sheet."
+            "value": "Filled %#@arg1@. Please check them against the sheet."
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg result"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg results"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -1588,7 +1720,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show recognized text (%lld lines)"
+            "value": "Show recognized text (%#@arg1@)"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg line"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg lines"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -1809,7 +1963,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld tests · %2$lld photos"
+            "value": "%1$#@arg1@ · %2$#@arg2@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg test"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg tests"
+                    }
+                  }
+                }
+              }
+            },
+            "arg2": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg photos"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -6539,7 +6735,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ · %2$lld days ago"
+            "value": "%1$@ · %2$#@arg2@ ago"
+          },
+          "substitutions": {
+            "arg2": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -8477,7 +8695,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld symptoms, up to %2$@"
+            "value": "%1$#@arg1@, up to %2$@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg symptom"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg symptoms"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -8511,7 +8751,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visit · %lld tests"
+            "value": "Visit · %#@arg1@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg test"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg tests"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -9327,7 +9589,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weekly average · last %lld weeks"
+            "value": "Weekly average · last %#@arg1@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg week"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg weeks"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -10075,7 +10359,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld doses left. You can check at the visit whether you need a new prescription."
+            "value": "%#@arg1@ left. You can check at the visit whether you need a new prescription."
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg dose"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg doses"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -10092,7 +10398,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld pens left. You can check at the visit whether you need a new prescription."
+            "value": "%#@arg1@ left. You can check at the visit whether you need a new prescription."
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pens"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -11830,7 +12158,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%2$lld of %1$lld pens left, %3$lld doses left"
+            "value": "%2$lld of %1$#@arg1@ left, %3$#@arg3@ left"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pens"
+                    }
+                  }
+                }
+              }
+            },
+            "arg3": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg dose"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg doses"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -11847,7 +12217,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld doses left · Runs out around %2$@"
+            "value": "%1$#@arg1@ left · Runs out around %2$@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg dose"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg doses"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -11864,7 +12256,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld doses left"
+            "value": "%#@arg1@ left"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg dose"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg doses"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -11881,7 +12295,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld packs · Runs out around %2$@"
+            "value": "%1$#@arg1@ · Runs out around %2$@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pack"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg packs"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -11898,7 +12334,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld packs"
+            "value": "%#@arg1@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pack"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg packs"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -12119,7 +12577,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld (%2$lld pens)"
+            "value": "%1$lld (%2$#@arg2@)"
+          },
+          "substitutions": {
+            "arg2": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pens"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -12884,7 +13364,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld pens"
+            "value": "%#@arg1@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pens"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -12901,7 +13403,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld (%lld pens)"
+            "value": "%1$lld (%2$#@arg2@)"
+          },
+          "substitutions": {
+            "arg2": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pens"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -12935,7 +13459,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld → %lld doses"
+            "value": "%1$lld → %2$#@arg2@"
+          },
+          "substitutions": {
+            "arg2": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg dose"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg doses"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -12952,7 +13498,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld → %lld pens"
+            "value": "%1$lld → %2$#@arg2@"
+          },
+          "substitutions": {
+            "arg2": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg pens"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -13360,7 +13928,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ – %2$@ (%3$lld weeks)"
+            "value": "%1$@ – %2$@ (%3$#@arg3@)"
+          },
+          "substitutions": {
+            "arg3": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg week"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg weeks"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -13513,7 +14103,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recorded %1$lld days, avg %2$lld g"
+            "value": "Recorded %1$#@arg1@, avg %2$lld g"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -13530,7 +14142,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goal filled on %1$lld / %2$lld days"
+            "value": "Goal filled on %1$lld / %2$#@arg2@"
+          },
+          "substitutions": {
+            "arg2": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -13564,7 +14198,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld times"
+            "value": "%#@arg1@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg time"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg times"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -15187,7 +15843,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld days before"
+            "value": "%#@arg1@ before"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -15816,7 +16494,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld doses recorded · %2$lld prescribed"
+            "value": "%1$#@arg1@ recorded · %2$lld prescribed"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg dose"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg doses"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -16921,7 +17621,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Health sleep for the last %lld weeks. Each night counts on the day you woke up."
+            "value": "Apple Health sleep for the last %#@arg1@. Each night counts on the day you woke up."
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg week"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg weeks"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -17448,7 +18170,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Last %lld weeks, showing the strongest level you recorded each week. One block is mild, three is severe."
+            "value": "Last %#@arg1@, showing the strongest level you recorded each week. One block is mild, three is severe."
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg week"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg weeks"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -17941,7 +18685,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visit %1$@ (D-%2$lld) · %3$lld questions"
+            "value": "Visit %1$@ (D-%2$lld) · %3$#@arg3@"
+          },
+          "substitutions": {
+            "arg3": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg question"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg questions"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -17958,7 +18724,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visit today · %lld questions"
+            "value": "Visit today · %#@arg1@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg question"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg questions"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -17975,7 +18763,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visit today · %lld questions"
+            "value": "Visit today · %#@arg1@"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg question"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg questions"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -18009,7 +18819,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld days until the next dose"
+            "value": "%#@arg1@ until the next dose"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -18077,7 +18909,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld hours %2$lld minutes until the next dose"
+            "value": "%1$#@arg1@ %2$#@arg2@ until the next dose"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg hour"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg hours"
+                    }
+                  }
+                }
+              }
+            },
+            "arg2": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg minute"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg minutes"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -19438,7 +20312,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld days logged"
+            "value": "%#@arg1@ logged"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
@@ -19472,7 +20368,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld days logged · %2$lld days at target"
+            "value": "%1$#@arg1@ logged · %2$#@arg2@ at target"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days"
+                    }
+                  }
+                }
+              }
+            },
+            "arg2": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {

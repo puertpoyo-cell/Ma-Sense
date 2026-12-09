@@ -79,3 +79,17 @@ struct OpenBetaUnlockTests {
         #expect(AppConfig.isProUnlocked(hasPurchased: false) == AppConfig.isOpenBeta)
     }
 }
+
+// D55: 영어 화면·영어 리포트의 단수·복수 ("1 days before" → "1 day before")
+struct EnglishPluralTests {
+    private let en = Locale(identifier: "en_US")
+
+    @Test func countsUseSingularForOne() throws {
+        let bundle = try #require(ReportLanguage.englishBundle)
+        #expect(String(localized: "settings.daysBefore \(1)", bundle: bundle, locale: en) == "1 day before")
+        #expect(String(localized: "settings.daysBefore \(3)", bundle: bundle, locale: en) == "3 days before")
+        #expect(String(localized: "history.condition.summary \(1) \("Mild")", bundle: bundle, locale: en) == "1 symptom, up to Mild")
+        #expect(String(localized: "history.condition.summary \(2) \("Mild")", bundle: bundle, locale: en) == "2 symptoms, up to Mild")
+        #expect(String(localized: "refill.remaining.pens \(1) \(5)", bundle: bundle, locale: en) == "1 → 5 pens")
+    }
+}

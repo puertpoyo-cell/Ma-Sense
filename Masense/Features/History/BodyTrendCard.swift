@@ -346,6 +346,8 @@ struct BodyTrendCard: View {
             .accessibilityHidden(true)
         }
         .accessibilityLabel(Text("history.bodyTrend.a11y"))
+        // D55: 접근성 최대 글자에서 축 날짜 라벨이 서로 겹치지 않게 그래프 안 글자만 상한 (VoiceOver는 그대로 읽는다)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     /// 누른 날에 가장 가까운 측정일의 값들 (선마다)

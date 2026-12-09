@@ -104,6 +104,7 @@
 				App/ScreenshotRoute.swift,
 				App/SplashView.swift,
 				App/StoreLocation.swift,
+				DesignSystem/AccessibilityFormStyles.swift,
 				DesignSystem/AdaptiveStack.swift,
 				DesignSystem/Blueprint.swift,
 				DesignSystem/CameraPicker.swift,

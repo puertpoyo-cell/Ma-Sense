@@ -166,5 +166,7 @@ struct WeekChart: View {
             .accessibilityHidden(true)
         }
         .accessibilityLabel(Text(accessibilityKey))
+        // D55: 접근성 최대 글자에서 축 날짜 라벨이 서로 겹치지 않게 그래프 안 글자만 상한 (VoiceOver는 그대로 읽는다)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 }

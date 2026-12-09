@@ -36,6 +36,8 @@ struct RootView: View {
             }
         }
         .preferredColorScheme(.dark)
+        // D55: 접근성 글자 크기에서 폼 행·날짜 고르기를 위아래로
+        .stacksFormRowsAtAccessibilitySizes()
         .environment(\.coach, coach)
         // 시작 전환 화면이 덮고 있는 동안에는 팝업을 띄우지 않는다 (걷힌 뒤 닿아 있는 자리에서 뜬다)
         .onChange(of: showsSplash, initial: true) { _, shows in coach.isPaused = shows }
