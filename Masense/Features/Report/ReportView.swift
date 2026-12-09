@@ -204,6 +204,9 @@ struct ReportView: View {
         .accessibilityHint(Text("report.zoom.hint"))
         .task(id: OverflowKey(report: report, english: english)) {
             overflows = !ReportRenderer.fitsOnePage(report, calendar: calendar)
+            #if DEBUG
+            exportSampleReportIfAsked(report)
+            #endif
         }
         .fullScreenCover(item: Binding(
             get: { zoomedReport.map(ZoomedReport.init) },
@@ -262,6 +265,19 @@ struct ReportView: View {
         }
         pdfURL = try? ReportRenderer.writePDF(report: report, accent: accent, calendar: calendar)
     }
+
+    #if DEBUG
+    /// 마케팅 자료(의원 안내 키트)용: 실행 인자 `-exportSampleReport`를 주면 예시 데이터 리포트 PDF를
+    /// 구매 여부와 상관없이 Documents/sample-report.pdf로 쓴다. CI `screenshots.yml`이 꺼내 로그에 남긴다 (docs/MARKETING.md)
+    private func exportSampleReportIfAsked(_ report: ClinicReport) {
+        guard ProcessInfo.processInfo.arguments.contains("-exportSampleReport"),
+              let url = try? ReportRenderer.writePDF(report: report, accent: accent, calendar: calendar),
+              let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
+        let target = documents.appendingPathComponent("sample-report.pdf")
+        try? FileManager.default.removeItem(at: target)
+        try? FileManager.default.copyItem(at: url, to: target)
+    }
+    #endif
 
     private func makeReport(now: Date) -> ClinicReport {
         let interval = ReportBuilder.interval(
