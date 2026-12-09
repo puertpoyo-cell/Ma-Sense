@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>마선생 — 환자 안내 카드 (A4에 A6 네 장)</title>
+<!-- 의원 안내 키트 2/3. A4 한 장에 A6(105x148mm) 카드 네 장. 점선을 따라 자른다. docs/MARKETING.md 4 -->
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { width: 210mm; height: 297mm; display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148.5mm 148.5mm; }
+.card { position: relative; padding: 10mm 9mm 8mm; color: #F2F5FA; background: radial-gradient(90mm 70mm at 0% 0%, rgba(127,179,255,0.16), transparent 70%), #0B1220; outline: 0.2mm dashed #5E6B82; outline-offset: -0.1mm; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 2.5mm; font-size: 10pt; color: #9AA7BD; }
+.brand img { width: 8mm; height: 8mm; border-radius: 2mm; }
+.brand b { color: #F2F5FA; font-weight: 600; }
+h1 { font-size: 16pt; line-height: 1.35; margin: 6mm 0 4mm; font-weight: 700; }
+ol { margin: 0; padding-left: 5mm; font-size: 9.2pt; line-height: 1.6; color: #C9D3E3; }
+ol li { margin-bottom: 1.2mm; }
+.bottom { margin-top: auto; display: flex; gap: 4mm; align-items: flex-end; }
+.qr { background: #fff; padding: 1.5mm; border-radius: 1.5mm; }
+.qr img { width: 24mm; height: 24mm; display: block; }
+.side { font-size: 8pt; line-height: 1.5; color: #9AA7BD; }
+.side b { color: #F2F5FA; font-size: 9pt; }
+.notice { font-size: 7pt; line-height: 1.5; color: #E8D9A8; margin-top: 4mm; border-top: 0.2mm solid rgba(255,255,255,0.14); padding-top: 2.5mm; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <!-- 같은 카드 네 장 -->
+  <template id="t">
+    <div class="card">
+      <div class="brand"><img src="../../privacy/app/img/icon.png" alt=""><span><b>마선생</b> 처방은 의사가, 기록은 마선생이</span></div>
+      <h1>다음 진료 때<br>기록을 한 장으로<br>가져와 주세요</h1>
+      <ol>
+        <li>App Store에서 "마선생"을 받습니다</li>
+        <li>투약한 날과 부위, 투약 후 컨디션, 체중을 기록합니다</li>
+        <li>진료 전에 기록 탭의 리포트를 열어 의사에게 보여 주세요</li>
+      </ol>
+      <div class="bottom">
+        <div class="qr"><img src="qr-clinic.svg" alt="QR"></div>
+        <div class="side"><b>앱 소개 보기</b><br>회원가입 없음<br>기록은 내 기기와 내 iCloud에만<br>iPhone · Apple Watch</div>
+      </div>
+      <div class="notice">마선생은 의학적 조언이나 진단을 하지 않는 기록 도구입니다. 처방과 치료 결정은 담당 의사에게 있습니다. 만 19세 이상 성인용.</div>
+    </div>
+  </template>
+</div>
+<script>
+const t = document.getElementById("t");
+const sheet = document.querySelector(".sheet");
+for (let i = 0; i < 4; i++) sheet.appendChild(t.content.cloneNode(true));
+</script>
+</body>
+</html>
