@@ -82,6 +82,7 @@ enum QuickLogService {
         switch snapshot.countdown(at: now, calendar: calendar) {
         case .noPrescription: return L10n.string("quickLog.noPrescription")
         case .exhausted: return L10n.string("quickLog.exhausted")
+        case .paused: return L10n.string("quickLog.paused")
         case let .daysLeft(days, scheduled):
             return String(format: L10n.string("quickLog.next.daysLeft %@ %lld"), dayText(scheduled), days)
         case let .today(scheduled):

@@ -282,12 +282,22 @@ enum SchemaV9: VersionedSchema {
     }
 }
 
+/// D54 (2026-12-09 사람 결정 "쉬는 중 모드 1.0에 넣기"): 관계 없는 `TreatmentPause` 모델 추가 → 경량 이전.
+/// 기존 모델은 바뀌지 않아 고정 사본이 없다 (V3·V6과 같은 방식)
+enum SchemaV10: VersionedSchema {
+    static let versionIdentifier = Schema.Version(1, 9, 0)
+
+    static var models: [any PersistentModel.Type] {
+        SchemaV9.models + [TreatmentPause.self]
+    }
+}
+
 /// 지금 앱이 여는 스키마
-typealias CurrentSchema = SchemaV9
+typealias CurrentSchema = SchemaV10
 
 enum MasenseMigrationPlan: SchemaMigrationPlan {
     static var schemas: [any VersionedSchema.Type] {
-        [SchemaV1.self, SchemaV2.self, SchemaV3.self, SchemaV4.self, SchemaV5.self, SchemaV6.self, SchemaV7.self, SchemaV8.self, SchemaV9.self]
+        [SchemaV1.self, SchemaV2.self, SchemaV3.self, SchemaV4.self, SchemaV5.self, SchemaV6.self, SchemaV7.self, SchemaV8.self, SchemaV9.self, SchemaV10.self]
     }
 
     static var stages: [MigrationStage] {
@@ -300,6 +310,7 @@ enum MasenseMigrationPlan: SchemaMigrationPlan {
             .lightweight(fromVersion: SchemaV6.self, toVersion: SchemaV7.self),
             .lightweight(fromVersion: SchemaV7.self, toVersion: SchemaV8.self),
             .lightweight(fromVersion: SchemaV8.self, toVersion: SchemaV9.self),
+            .lightweight(fromVersion: SchemaV9.self, toVersion: SchemaV10.self),
         ]
     }
 }

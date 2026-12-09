@@ -66,7 +66,8 @@ enum ScheduleShiftRules {
             totalDoses: total ?? p.totalDoses,
             nextClinicDate: p.nextClinicDate,
             endDate: p.endDate,
-            doseLabel: p.doseLabel
+            doseLabel: p.doseLabel,
+            pauses: p.pauses
         )
     }
 }

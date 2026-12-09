@@ -222,6 +222,23 @@
         }
       }
     },
+    "widget.caption.paused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쉬는 중"
+          }
+        }
+      }
+    },
     "widget.inline %@": {
       "extractionState": "manual",
       "localizations": {

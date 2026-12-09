@@ -14,7 +14,9 @@ extension Prescription {
             totalDoses: totalDoses,
             nextClinicDate: nextClinicDate,
             endDate: endDate,
-            doseLabel: doseLabel
+            doseLabel: doseLabel,
+            // D54: 쉬는 기간은 처방과 관계 없는 모델이라 같은 저장소에서 읽어 붙인다 (모든 화면·알림·위젯이 같은 규칙을 보게)
+            pauses: modelContext.map { TreatmentPause.all(in: $0).map(\.snapshot) } ?? []
         )
     }
 

@@ -32,6 +32,8 @@ struct ClinicReport: Equatable {
             case missed
             /// 진행 중인 마디, 아직 기록 없음
             case pending
+            /// R29 쉬는 기간에 든 마디 (누락으로 세지 않는다)
+            case paused
         }
 
         /// 처방 전환 표시 (R13, REPORT_SPEC C). 기간 안에 전환이 있을 때만 붙는다
@@ -275,6 +277,8 @@ enum ReportBuilder {
                         sequence: dose.sequence,
                         offsetText: offsetText(scheduled: cycle.scheduledDate, actual: dose.administeredAt, calendar: calendar)
                     )
+                } else if cycle.isPaused {
+                    state = .paused
                 } else if cycle.interval.end <= now {
                     state = .missed
                 } else {

@@ -30,6 +30,8 @@ enum PrescriptionRules {
         calendar: Calendar
     ) -> Date? {
         guard remainingDoses(p: p, doses: doses) > 0 else { return nil }
+        // R29 쉬는 중에는 앞으로 올 마디를 만들지 않으므로 소진 예상도 없다
+        guard PauseRules.active(at: now, in: p.pauses) == nil else { return nil }
         // CycleRules.cycles는 회차가 소진되는 마디에서 멈추므로 마지막 마디가 곧 소진 마디다
         return CycleRules.cycles(for: p, doses: doses, now: now, until: .distantFuture, calendar: calendar)
             .last?.scheduledDate

@@ -473,6 +473,25 @@ func summary(_ nights: [SleepNight], calendar: Calendar) -> SleepSummary?
 - 흐름: 밤의 날짜 이전(같은 날 포함) 가장 최근 투약일에서 센 날 수 0~6. 7 이상, 투약 전 밤은 넣지 않는다. 날마다 잔 시간·깸·일어난 시각 평균과 밤 수
 - 원인을 판단하는 문장을 만들지 않는다. 숫자와 "의사와 상의하세요"만 (COMPLIANCE.md)
 
+## R29. 치료 쉬는 중·끝냄 (D54, 2026-12-09 사람 결정 "쉬는 중 모드 1.0에 넣기")
+
+```swift
+struct PauseSnapshot { let start: Date; let end: Date?; let endsTreatment: Bool }   // [start, end), end nil = 쉬는 중
+func PauseRules.pause(covering: Date, in: [PauseSnapshot]) -> PauseSnapshot?
+func PauseRules.active(at now: Date, in: [PauseSnapshot]) -> PauseSnapshot?        // 끝나지 않았고 이미 시작한 것
+```
+
+- 사용자가 설정 > 처방에서 "잠시 쉬기" 또는 "치료 마침"을 고른다. 둘은 동작이 같고 문구만 다르다. 앱은 쉬라거나 다시 맞으라고 권하지 않는다. 안내 끝은 "의사와 상의하세요"
+- 쉬는 기간은 처방과 관계없이 날짜 구간으로 저장하고(`TreatmentPause`), 처방 스냅샷이 같은 저장소에서 읽어 `PrescriptionSnapshot.pauses`로 붙인다. 그래서 오늘·기록·리포트·알림·위젯·워치가 같은 규칙을 본다
+- R1 `cycles`: 기록 없는 마디 중 (a) 끝난 마디이고 예정일이 쉬는 기간 안이거나 (b) 지금 쉬는 중이고 아직 끝나지 않은 마디는 `isPaused`. 회차를 쓰지 않는다. 지금 쉬는 중이면 앞으로 올 마디(구간 시작이 지금 뒤)는 만들지 않는다
+- 기록이 있는 마디는 쉬는 기간 안이어도 평소대로 (쉬다가 맞은 경우)
+- R2 `nextDose(…, pauses:)`: 지금 쉬는 중이면 다른 상태보다 먼저 `.paused`. 오늘 화면은 "쉬는 중입니다"(치료 마침이면 "치료를 마쳤습니다"), 시작 날짜, 다시 시작 버튼, 투약 기록 버튼
+- R3 누락: `isPaused` 마디는 누락이 아니다. 리포트 칸은 "쉼"(회색), 누락 수에 넣지 않는다. 기록 탭 누락 줄에도 나오지 않는다
+- R4 알림: `isPaused` 마디는 투약·저녁·소진 알림을 만들지 않는다. 쉬는 중에는 앞 마디가 없어 투약 알림이 없다. 컨디션·진료·체중 알림은 그대로
+- 소진 예상(`exhaustionEstimate`)은 쉬는 중에 nil
+- 다시 시작: 끝나지 않은 쉬는 기록을 모두 지금으로 닫는다. 그 주 예정일이 쉬는 기간 안이었어도 이번 마디는 평소대로(예정일이 지났으면 "예정일이 지났습니다", 기록하면 그 주 회차). 기록하지 않고 지나가면 그 마디는 쉼으로 남는다
+- 위젯: `WidgetSnapshot.Phase.paused` → "쉬는 중", 다음 예정 없음. Siri "다음 투약 언제": "쉬는 중으로 되어 있습니다". 위젯·Siri 투약 기록은 쉬는 중에도 받는다
+
 ## R28. 마선생 글 묻기·상황 주제 (D30, 2026-11-01 사람 요청)
 
 ```swift

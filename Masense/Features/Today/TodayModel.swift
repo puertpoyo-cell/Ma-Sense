@@ -17,6 +17,8 @@ struct TodayModel: Equatable {
         case overdue(scheduled: Date, daysPast: Int)
         /// 이번 마디 기록 완료. 다음 마디 예정과 D-n
         case done(next: Date?, nextDays: Int?)
+        /// R29 치료 쉬는 중·마침 (D54). 다시 시작 버튼
+        case paused(since: Date, endsTreatment: Bool)
     }
 
     static let hoursLeftThreshold: TimeInterval = 24 * 3_600
@@ -218,7 +220,7 @@ struct TodayModel: Equatable {
         clinicDate = Self.clinicDateToShow(p.nextClinicDate, now: now, calendar: calendar)
 
         let cycles = CycleRules.cycles(for: p, doses: doses, now: now, until: .distantFuture, calendar: calendar)
-        switch CycleRules.nextDose(cycles: cycles, doses: doses, now: now) {
+        switch CycleRules.nextDose(cycles: cycles, doses: doses, now: now, pauses: p.pauses) {
         case nil:
             countdown = .exhausted
             scheduleDate = nil
@@ -234,6 +236,10 @@ struct TodayModel: Equatable {
         case let .overdue(cycle, _)?:
             scheduleDate = cycle.scheduledDate
             countdown = .overdue(scheduled: cycle.scheduledDate, daysPast: max(0, Self.daysBetween(cycle.scheduledDate, now, calendar: calendar)))
+        case let .paused(pause)?:
+            // R29 쉬는 중: 다음 예정을 보이지 않는다
+            scheduleDate = nil
+            countdown = .paused(since: pause.start, endsTreatment: pause.endsTreatment)
         case let .done(_, next)?:
             scheduleDate = next?.scheduledDate
             countdown = .done(

@@ -64,6 +64,8 @@ struct TodayView: View {
     @Query(sort: \HabitCheck.date) private var habits: [HabitCheck]
     @Query(filter: #Predicate<ClinicQuestion> { $0.askedAt == nil }) private var pendingQuestions: [ClinicQuestion]
     @Query(sort: \ClinicVisit.visitedAt) private var visits: [ClinicVisit]
+    /// R29 쉬는 기간 (D54). 처방 스냅샷이 저장소에서 읽어 붙이므로 여기서는 바뀔 때 다시 그리려고만 둔다
+    @Query(sort: \TreatmentPause.startDate) private var pauses: [TreatmentPause]
     @State private var sheet: Sheet?
     #if DEBUG
     @State private var opensSettingsForScreenshot = ScreenshotRoute.current.map { [.settings, .importSheet, .importResult].contains($0) } ?? false
@@ -91,6 +93,7 @@ struct TodayView: View {
     var body: some View {
         // 카운트다운이 분 단위로 바뀌도록 1분마다 다시 그린다. `now` 주입 지점
         TimelineView(.periodic(from: .now, by: 60)) { timeline in
+            let _ = pauses.count
             let model = makeModel(now: timeline.date)
             ScrollView {
                 // D21: 펼칠 때 접힌 배치를 1초 두었다가 넓은 배치로. 가로로 펼치면 2단, 세로는 1단
@@ -263,6 +266,11 @@ struct TodayView: View {
             onEnterPrescription: { sheet = .prescription },
             onEditSchedule: prescription == nil ? nil : { sheet = .schedule },
             onEditLastDose: lastDoseID.map { id -> () -> Void in { sheet = .editDose(id) } },
+            onResume: {
+                // R29 다시 시작: 쉬는 기록을 지금으로 닫고 알림·위젯을 다시 맞춘다
+                TreatmentPause.resume(in: context, now: Date())
+                Task { await services.refreshReminders(context: context) }
+            },
             // D15: 체중·남은 펜·지난 부위를 카운트다운 카드 안에서 한눈에
             glance: prescription == nil ? nil : AnyView(
                 GlanceStrip(

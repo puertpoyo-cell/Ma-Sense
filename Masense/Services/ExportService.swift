@@ -231,6 +231,8 @@ enum ExportService {
         CoachToneSync.shared.clear()
         try deleteRecords(context: context)
         try context.fetch(FetchDescriptor<ClinicPhoto>()).forEach { context.delete($0) }
+        // D54 쉬는 기간 (내보내기 파일에는 아직 없어 교체 가져오기에서는 남긴다)
+        try context.fetch(FetchDescriptor<TreatmentPause>()).forEach { context.delete($0) }
         try context.fetch(FetchDescriptor<UserSettings>()).forEach { context.delete($0) }
         try context.save()
     }

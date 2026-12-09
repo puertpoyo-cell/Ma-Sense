@@ -13,6 +13,8 @@ struct CountdownHero: View {
     var onEditSchedule: (() -> Void)?
     /// D45 이번 마디를 기록한 뒤 "지난 투약 고치기"
     var onEditLastDose: (() -> Void)?
+    /// R29 쉬는 중일 때 "다시 시작" (D54)
+    var onResume: () -> Void = {}
     /// D15: 카드 안 "한눈에" 줄 (체중·남은 펜·지난 부위). 있으면 회차 셀은 이 줄로 옮긴다
     var glance: AnyView?
 
@@ -31,6 +33,32 @@ struct CountdownHero: View {
                             .foregroundStyle(Color.ink)
                     }
                     actionRow
+                case let .paused(since, endsTreatment):
+                    // R29 (D54) 쉬는 중: 다음 예정·카운트다운 없이 사실만. 기록은 그대로 할 수 있다
+                    BlueprintCell("today.cell.prescription", valueAlignment: .leading) {
+                        VStack(alignment: .leading, spacing: Spacing.s2) {
+                            Text(LocalizedStringKey(endsTreatment ? "today.paused.ended" : "today.paused.title"))
+                                .font(Typography.title)
+                                .foregroundStyle(Color.ink)
+                            Text("today.paused.since \(since.formatted(.dateTime.month(.defaultDigits).day()))")
+                                .font(Typography.caption)
+                                .foregroundStyle(Color.inkSecondary)
+                            Text("today.paused.body")
+                                .font(Typography.caption)
+                                .foregroundStyle(Color.inkSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    if let glance {
+                        BlueprintDivider()
+                        glance
+                    }
+                    BlueprintDivider()
+                    VStack(spacing: Spacing.s2) {
+                        PrimaryButton("today.paused.resume", action: onResume)
+                        GhostButton("action.logDose", action: onLogDose)
+                    }
+                    .padding(Spacing.cellPadding)
                 default:
                     BlueprintSplit {
                         mainCell
@@ -105,7 +133,7 @@ struct CountdownHero: View {
                     }
                 }
             }
-        case .noPrescription, .exhausted:
+        case .noPrescription, .exhausted, .paused:
             EmptyView()
         }
     }

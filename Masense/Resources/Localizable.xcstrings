@@ -12725,6 +12725,23 @@
         }
       }
     },
+    "quickLog.paused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treatment is paused. Resume in the app to see the next dose."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금은 쉬는 중으로 되어 있습니다. 앱에서 다시 시작하면 다음 투약을 알려 드립니다."
+          }
+        }
+      }
+    },
     "records.segment.clinic": {
       "extractionState": "manual",
       "localizations": {
@@ -13095,6 +13112,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "기록 없음"
+          }
+        }
+      }
+    },
+    "report.cell.paused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쉼"
           }
         }
       }
@@ -15585,6 +15619,125 @@
           "stringUnit": {
             "state": "translated",
             "value": "시스템 설정 열기"
+          }
+        }
+      }
+    },
+    "settings.pause.dialog.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While paused, dose reminders stop and skipped weeks are not counted as missed. You can resume at any time. Talk with your doctor about pausing or ending treatment."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쉬는 동안 투약 알림을 보내지 않고 빠진 주를 누락으로 세지 않습니다. 언제든 다시 시작할 수 있습니다. 치료를 쉬거나 마치는 결정은 의사와 상의하세요."
+          }
+        }
+      }
+    },
+    "settings.pause.dialog.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop dose reminders"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "투약 알림을 멈춥니다"
+          }
+        }
+      }
+    },
+    "settings.pause.endedSince": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ended on"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 마침"
+          }
+        }
+      }
+    },
+    "settings.pause.option.end": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End treatment"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 마침"
+          }
+        }
+      }
+    },
+    "settings.pause.option.pause": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠시 쉬기"
+          }
+        }
+      }
+    },
+    "settings.pause.since": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused since"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쉬기 시작"
+          }
+        }
+      }
+    },
+    "settings.pause.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause or end treatment"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 쉬기·마침"
           }
         }
       }
@@ -18173,6 +18326,91 @@
         }
       }
     },
+    "today.paused.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dose reminders are off, and skipped weeks are not counted as missed. You can keep logging weight and habits."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "투약 알림을 보내지 않고, 빠진 주를 누락으로 세지 않습니다. 체중과 습관 기록은 그대로 할 수 있습니다."
+          }
+        }
+      }
+    },
+    "today.paused.ended": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treatment ended"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료를 마쳤습니다"
+          }
+        }
+      }
+    },
+    "today.paused.resume": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시작"
+          }
+        }
+      }
+    },
+    "today.paused.since %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Since %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@부터"
+          }
+        }
+      }
+    },
+    "today.paused.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treatment paused"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쉬는 중입니다"
+          }
+        }
+      }
+    },
     "today.quick.done.a11y": {
       "extractionState": "manual",
       "localizations": {
@@ -18700,6 +18938,23 @@
         }
       }
     },
+    "watch.paused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쉬는 중입니다"
+          }
+        }
+      }
+    },
     "watch.remaining %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -18747,6 +19002,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "오늘"
+          }
+        }
+      }
+    },
+    "watch.treatmentEnded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treatment ended"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료를 마쳤습니다"
           }
         }
       }

@@ -19,9 +19,9 @@ struct MasenseWatchApp: App {
     }
 }
 
-/// 워치 저장소: 처방·투약·컨디션만, iPhone과 같은 iCloud 컨테이너. 실패하면 이 워치에만
+/// 워치 저장소: 처방·투약·컨디션·쉬는 기간(D54)만, iPhone과 같은 iCloud 컨테이너. 실패하면 이 워치에만
 enum WatchStore {
-    static let models: [any PersistentModel.Type] = [Prescription.self, Dose.self, ConditionCheck.self]
+    static let models: [any PersistentModel.Type] = [Prescription.self, Dose.self, ConditionCheck.self, TreatmentPause.self]
     /// 앱 화면과 백그라운드 새로 고침(D52)이 같은 저장소를 쓴다
     static let shared = make()
 

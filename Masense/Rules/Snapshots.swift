@@ -18,6 +18,8 @@ struct PrescriptionSnapshot: Equatable {
     let endDate: Date?
     /// 사용자 메모. 처방 전환 표시에만 쓰고 해석하지 않는다
     let doseLabel: String?
+    /// 치료 쉬는 기간 (D54, R29). 처방과 관계없이 모든 처방에 같이 적용된다
+    let pauses: [PauseSnapshot]
 
     init(
         startDate: Date,
@@ -28,7 +30,8 @@ struct PrescriptionSnapshot: Equatable {
         totalDoses: Int,
         nextClinicDate: Date? = nil,
         endDate: Date? = nil,
-        doseLabel: String? = nil
+        doseLabel: String? = nil,
+        pauses: [PauseSnapshot] = []
     ) {
         self.startDate = startDate
         self.scheduledWeekday = scheduledWeekday
@@ -39,6 +42,25 @@ struct PrescriptionSnapshot: Equatable {
         self.nextClinicDate = nextClinicDate
         self.endDate = endDate
         self.doseLabel = doseLabel
+        self.pauses = pauses
+    }
+}
+
+/// 치료 쉬는 기간 한 개 (D54, RULES.md R29). `[start, end)`, `end`가 nil이면 지금도 쉬는 중
+struct PauseSnapshot: Equatable {
+    let start: Date
+    let end: Date?
+    /// "치료 마침"으로 시작했는지. 문구만 다르다
+    let endsTreatment: Bool
+
+    init(start: Date, end: Date? = nil, endsTreatment: Bool = false) {
+        self.start = start
+        self.end = end
+        self.endsTreatment = endsTreatment
+    }
+
+    func covers(_ date: Date) -> Bool {
+        date >= start && (end.map { date < $0 } ?? true)
     }
 }
 

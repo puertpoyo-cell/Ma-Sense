@@ -265,6 +265,9 @@ struct ReportPage: View {
             case .pending:
                 Text(verbatim: shortDate(cell.scheduledDate)).font(.system(size: 8, weight: .semibold)).foregroundStyle(gray)
                 Text("report.cell.pending").font(.system(size: 7)).foregroundStyle(gray)
+            case .paused:
+                Text(verbatim: shortDate(cell.scheduledDate)).font(.system(size: 8, weight: .semibold)).foregroundStyle(gray)
+                Text("report.cell.paused").font(.system(size: 7)).foregroundStyle(gray)
             }
         }
         .monospacedDigit()

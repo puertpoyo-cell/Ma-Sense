@@ -107,6 +107,7 @@ struct WatchNextDoseView: View {
         switch entry.countdown {
         case .noPrescription: return "widget.caption.noPrescription"
         case .exhausted: return "widget.caption.exhausted"
+        case .paused: return "widget.caption.paused"
         case .daysLeft, .today: return "widget.caption.next"
         case .overdue: return "widget.caption.overdue"
         }
@@ -115,7 +116,7 @@ struct WatchNextDoseView: View {
     /// D-n, D-Day, D+n. 처방이 없거나 소진이면 nil
     private var bigText: String? {
         switch entry.countdown {
-        case .noPrescription, .exhausted: return nil
+        case .noPrescription, .exhausted, .paused: return nil
         case let .daysLeft(days, _): return "D-\(days)"
         case .today: return "D-Day"
         case let .overdue(days, _): return days == 0 ? "D-Day" : "D+\(days)"
@@ -125,7 +126,7 @@ struct WatchNextDoseView: View {
     private var scheduledDate: Date? {
         switch entry.countdown {
         case let .daysLeft(_, scheduled), let .today(scheduled), let .overdue(_, scheduled): return scheduled
-        case .noPrescription, .exhausted: return nil
+        case .noPrescription, .exhausted, .paused: return nil
         }
     }
 }

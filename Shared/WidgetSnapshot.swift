@@ -22,6 +22,8 @@ struct WidgetSnapshot: Codable, Equatable {
         case done
         /// 처방 소진
         case exhausted
+        /// R29 치료 쉬는 중 (D54). 다음 예정 없음
+        case paused
     }
 
     var phase: Phase
@@ -78,6 +80,8 @@ enum WidgetCountdown: Equatable {
     case today(scheduled: Date)
     /// 예정 시각이 지났고 기록 없음. 예정일 당일이면 0
     case overdue(daysPast: Int, scheduled: Date)
+    /// R29 치료 쉬는 중 (D54)
+    case paused
 }
 
 extension WidgetSnapshot {
@@ -85,6 +89,7 @@ extension WidgetSnapshot {
         switch phase {
         case .noPrescription: return .noPrescription
         case .exhausted: return .exhausted
+        case .paused: return .paused
         case .upcoming, .done:
             guard let scheduled = scheduledDate else { return phase == .done ? .exhausted : .noPrescription }
             let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: date), to: calendar.startOfDay(for: scheduled)).day ?? 0

@@ -360,6 +360,36 @@ struct SchemaTests {
         #expect(try context.fetch(FetchDescriptor<ConditionCheck>()).count == 2)
     }
 
+    /// D54: V9 저장소가 V10(쉬는 기간 모델 추가)으로 그대로 넘어오고, 처방 스냅샷이 쉬는 기간을 함께 읽는다
+    @Test func schemaV9StoreMigratesToV10WithTreatmentPause() throws {
+        let (directory, url) = try diskStore()
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        try autoreleasepool {
+            let schema = Schema(versionedSchema: SchemaV9.self)
+            let v9 = try ModelContainer(
+                for: schema,
+                configurations: [ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)]
+            )
+            let context = v9.mainContext
+            context.insert(Prescription(startDate: TestCalendar.date(2026, 10, 16), penCount: 3, scheduledWeekday: 5, scheduledHour: 20))
+            try context.save()
+        }
+
+        let container = try ModelContainer.masense(url: copyStore(url, in: directory))
+        let context = container.mainContext
+        let prescription = try #require(try context.fetch(FetchDescriptor<Prescription>()).first)
+        #expect(prescription.penCount == 3)
+        #expect(prescription.snapshot.pauses.isEmpty)
+
+        TreatmentPause.start(in: context, now: TestCalendar.date(2026, 11, 1, 9), endsTreatment: false)
+        #expect(prescription.snapshot.pauses.count == 1)
+        #expect(TreatmentPause.active(in: context, now: TestCalendar.date(2026, 11, 2)) != nil)
+        TreatmentPause.resume(in: context, now: TestCalendar.date(2026, 11, 9, 9))
+        #expect(TreatmentPause.active(in: context, now: TestCalendar.date(2026, 11, 10)) == nil)
+        #expect(prescription.snapshot.pauses.first?.end == TestCalendar.date(2026, 11, 9, 9))
+    }
+
     /// D34: CloudKit 규칙 — 모든 관계가 옵셔널 (빌드 33 실기기 오류 134060의 원인)
     @Test func allRelationshipsAreOptionalForCloudKit() throws {
         let container = try ModelContainer.masense(inMemory: true)

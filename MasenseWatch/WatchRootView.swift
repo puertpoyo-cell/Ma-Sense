@@ -107,7 +107,7 @@ struct WatchNextDoseCard: View {
             Text("watch.nextDose")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
-            switch CycleRules.nextDose(cycles: cycles, doses: doses, now: now) {
+            switch CycleRules.nextDose(cycles: cycles, doses: doses, now: now, pauses: p.pauses) {
             case let .due(cycle, _)?:
                 let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: cycle.scheduledDate)).day ?? 0
                 Text(days == 0 ? String(localized: "watch.today") : String(format: L10n.string("watch.dMinus %lld"), days))
@@ -124,6 +124,10 @@ struct WatchNextDoseCard: View {
                     Text(verbatim: next.scheduledDate.formatted(.dateTime.month(.defaultDigits).day().weekday(.abbreviated)))
                         .font(.footnote)
                 }
+            case let .paused(pause)?:
+                // R29 쉬는 중: 다음 예정을 보이지 않는다
+                Text(LocalizedStringKey(pause.endsTreatment ? "watch.treatmentEnded" : "watch.paused"))
+                    .font(.headline)
             case nil:
                 Text("watch.exhausted")
                     .font(.headline)

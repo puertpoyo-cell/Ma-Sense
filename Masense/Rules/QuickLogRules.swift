@@ -16,12 +16,13 @@ enum QuickLogRules {
     static func outcome(prescription: PrescriptionSnapshot?, doses: [DoseSnapshot], at: Date, calendar: Calendar) -> QuickLogOutcome {
         guard let p = prescription else { return .noPrescription }
         let cycles = CycleRules.cycles(for: p, doses: doses, now: at, until: .distantFuture, calendar: calendar)
-        switch CycleRules.nextDose(cycles: cycles, doses: doses, now: at) {
+        switch CycleRules.nextDose(cycles: cycles, doses: doses, now: at, pauses: p.pauses) {
         case nil:
             return .exhausted
         case let .done(_, next)?:
             return .alreadyLogged(next: next?.scheduledDate)
-        case .due?, .overdue?:
+        case .due?, .overdue?, .paused?:
+            // R29 쉬는 중에도 누른 기록은 받는다 (쉬다가 다시 맞은 경우). 쉬는 상태는 사용자가 바꾼다
             let administeredAt = DoseTimeRules.roundedDown(at, calendar: calendar)
             // 투약 시각이 속한 마디의 예정일. 어느 마디에도 없으면 투약 시각 그대로 (DoseLogModel과 같음)
             let scheduledFor = CycleRules.cycle(containing: administeredAt, in: cycles)?.scheduledDate ?? administeredAt

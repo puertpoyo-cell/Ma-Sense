@@ -227,7 +227,7 @@ New in 0.8: Siri and Shortcuts actions ("Log dose", "Next dose"), a home screen 
 
 ### 0.9 (50) 오픈 베타 올리기 (2026-11-28, 업로드 끝남)
 
-1. 처리방침 재배포 (2026-11-28 시행본, 걸음 수·물 읽기와 말투 저장). 저장소 밖 복사본으로 올린다: `cd ~/Developer/Ma-Sense && git checkout -- . && git pull origin main && rm -rf ~/masense-privacy-deploy && cp -R docs/privacy ~/masense-privacy-deploy && cd ~/masense-privacy-deploy && npx vercel --prod`. `https://masense-privacy.vercel.app/` 시행일 확인
+1. 처리방침 재배포 (2026-12-09 시행본: 걸음 수·물 읽기, 말투 저장, D54 치료 쉬는 기간). 저장소 밖 복사본으로 올린다: `cd ~/Developer/Ma-Sense && git checkout -- . && git pull origin main && rm -rf ~/masense-privacy-deploy && cp -R docs/privacy ~/masense-privacy-deploy && cd ~/masense-privacy-deploy && npx vercel --prod`. `https://masense-privacy.vercel.app/` 시행일 확인
 2. App Store Connect > TestFlight에서 0.9 (50)이 "제출 준비 완료"인지 확인
 3. 내부 테스트로 먼저 받아 실기기 확인 (MILESTONES.md D52·D53의 실기기 확인 줄)
 4. **테스트 정보** > 심사 메모를 3절 "베타 앱 심사 메모"로 다시 붙여 넣고(건강 앱 항목에 step count, water intake가 들어감) 끝에 아래 줄을 더한다

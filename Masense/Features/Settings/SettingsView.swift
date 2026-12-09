@@ -73,6 +73,9 @@ private struct SettingsForm: View {
     @State private var schemaResult: String?
     #endif
     @Query private var allDoses: [Dose]
+    /// R29 쉬는 기간 (D54)
+    @Query(sort: \TreatmentPause.startDate) private var pauses: [TreatmentPause]
+    @State private var confirmsPause = false
     @State private var confirmsDelete = false
     @State private var confirmsDeleteAgain = false
     @State private var importsFile = false
@@ -148,6 +151,13 @@ private struct SettingsForm: View {
         } message: {
             Text(importErrorMessage)
         }
+        .confirmationDialog("settings.pause.dialog.title", isPresented: $confirmsPause, titleVisibility: .visible) {
+            Button("settings.pause.option.pause") { startPause(endsTreatment: false) }
+            Button("settings.pause.option.end") { startPause(endsTreatment: true) }
+            Button("action.cancel", role: .cancel) {}
+        } message: {
+            Text("settings.pause.dialog.message")
+        }
         .confirmationDialog("settings.data.deleteAll.confirm1", isPresented: $confirmsDelete, titleVisibility: .visible) {
             Button("settings.data.deleteAll.continue") { confirmsDeleteAgain = true }
             Button("action.cancel", role: .cancel) {}
@@ -190,6 +200,15 @@ private struct SettingsForm: View {
                     }
                 }
                 Button("settings.prescription.edit") { sheet = .editPrescription }
+                // R29 (D54) 치료 쉬기·마침. 쉬는 동안 투약 알림을 멈추고 빠진 주를 누락으로 세지 않는다
+                if let pause = pauses.last(where: { $0.endDate == nil }) {
+                    LabeledContent(LocalizedStringKey(pause.endsTreatment ? "settings.pause.endedSince" : "settings.pause.since")) {
+                        Text(pause.startDate.formatted(.dateTime.month(.defaultDigits).day().weekday(.abbreviated)))
+                    }
+                    Button("today.paused.resume") { resumePause() }
+                } else {
+                    Button("settings.pause.start") { confirmsPause = true }
+                }
             } else {
                 Text("today.empty.noPrescription")
                     .foregroundStyle(Color.inkSecondary)
@@ -207,6 +226,16 @@ private struct SettingsForm: View {
             SectionHeaderText("settings.section.prescription")
         }
         .frostRow()
+    }
+
+    private func startPause(endsTreatment: Bool) {
+        TreatmentPause.start(in: context, now: Date(), endsTreatment: endsTreatment)
+        Task { await services.refreshReminders(context: context) }
+    }
+
+    private func resumePause() {
+        TreatmentPause.resume(in: context, now: Date())
+        Task { await services.refreshReminders(context: context) }
     }
 
     private func scheduleText(_ p: Prescription) -> String {

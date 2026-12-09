@@ -84,7 +84,7 @@ enum NotificationRules {
             let remaining = PrescriptionRules.remainingDoses(p: p, doses: doses)
             var lowAttached = false
 
-            for cycle in cycles where CycleRules.doses(in: cycle, from: doses).isEmpty {
+            for cycle in cycles where !cycle.isPaused && CycleRules.doses(in: cycle, from: doses).isEmpty {
                 if inRange(cycle.scheduledDate) {
                     plan.append(PlannedNotification(id: "dose.due.\(cycle.index)", kind: .doseDue, fireDate: cycle.scheduledDate))
 

@@ -8,6 +8,8 @@ struct Cycle: Equatable, Identifiable {
     let scheduledDate: Date
     /// `[scheduledDate - 2일, scheduledDate + 5일)`. 예정일 이틀 전부터 그 마디로 본다
     let interval: DateInterval
+    /// R29 쉬는 기간에 든 마디 (기록 없음). 회차를 쓰지 않고 누락으로 세지 않는다
+    var isPaused: Bool = false
 
     var id: Int { index }
 
@@ -25,6 +27,8 @@ enum NextDose: Equatable {
     case overdue(Cycle, elapsed: TimeInterval)
     /// 현재 마디에 기록이 있음
     case done(Cycle, next: Cycle?)
+    /// R29 지금 쉬는 중 (D54). 다음 예정을 정하지 않는다. "치료 마침"이면 `endsTreatment`
+    case paused(PauseSnapshot)
 }
 
 enum CycleRules {
@@ -73,6 +77,7 @@ enum CycleRules {
         let active = doses.filter { !$0.isCancelled }
         // 첫 마디 구간 전에 맞은 기록도 회차를 쓴다
         var budget = p.totalDoses - active.filter { $0.administeredAt < firstStart }.count
+        let pausing = PauseRules.active(at: now, in: p.pauses)
         var result: [Cycle] = []
         var index = 0
 
@@ -84,10 +89,24 @@ enum CycleRules {
                   finish > start
             else { break }
 
-            let cycle = Cycle(index: index, scheduledDate: scheduled, interval: DateInterval(start: start, end: finish))
+            var cycle = Cycle(index: index, scheduledDate: scheduled, interval: DateInterval(start: start, end: finish))
+            let used = active.filter { cycle.contains($0.administeredAt) }.count
+
+            // R29 쉬는 기간: 기록 없는 마디는 회차를 쓰지 않고 누락으로 세지 않는다.
+            // 지금 쉬는 중이면 앞으로 올 마디는 만들지 않는다 (다시 시작하면 그 주부터 이어진다)
+            if used == 0 {
+                if pausing != nil, start > now { break }
+                let pastAndPaused = finish <= now && PauseRules.pause(covering: scheduled, in: p.pauses) != nil
+                let currentAndPausing = pausing != nil && finish > now
+                if pastAndPaused || currentAndPausing {
+                    cycle.isPaused = true
+                    result.append(cycle)
+                    index += 1
+                    continue
+                }
+            }
             result.append(cycle)
 
-            let used = active.filter { cycle.contains($0.administeredAt) }.count
             if used > 0 {
                 budget -= used
             } else if finish > now {
@@ -113,7 +132,11 @@ enum CycleRules {
     }
 
     /// R2. 다음 투약과 카운트다운. 처방 소진 후(`cycles`가 모두 지남)에는 `nil`.
-    static func nextDose(cycles: [Cycle], doses: [DoseSnapshot], now: Date) -> NextDose? {
+    /// R29 지금 쉬는 중이면(`pauses`) 다른 상태보다 먼저 `.paused`. 처방이 있을 때만 부른다
+    static func nextDose(cycles: [Cycle], doses: [DoseSnapshot], now: Date, pauses: [PauseSnapshot] = []) -> NextDose? {
+        if let pause = PauseRules.active(at: now, in: pauses) {
+            return .paused(pause)
+        }
         guard let first = cycles.first else { return nil }
 
         if now < first.interval.start {
@@ -136,7 +159,7 @@ enum CycleRules {
     /// R3. 누락 마디. 구간이 끝났는데 취소되지 않은 기록이 없는 마디. 저장하지 않고 항상 계산한다.
     static func missedCycles(cycles: [Cycle], doses: [DoseSnapshot], now: Date) -> [Cycle] {
         cycles.filter { cycle in
-            cycle.interval.end <= now && Self.doses(in: cycle, from: doses).isEmpty
+            !cycle.isPaused && cycle.interval.end <= now && Self.doses(in: cycle, from: doses).isEmpty
         }
     }
 

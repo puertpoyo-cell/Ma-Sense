@@ -34,7 +34,7 @@ enum DailyLineRules {
     ) -> DailyLine? {
         if let p = prescription {
             let cycles = CycleRules.cycles(for: p, doses: doses, now: now, until: .distantFuture, calendar: calendar)
-            switch CycleRules.nextDose(cycles: cycles, doses: doses, now: now) {
+            switch CycleRules.nextDose(cycles: cycles, doses: doses, now: now, pauses: p.pauses) {
             case let .due(cycle, _)?, let .overdue(cycle, _)?:
                 if calendar.isDate(cycle.scheduledDate, inSameDayAs: now) {
                     let last = allDoses.filter { !$0.isCancelled }.max { $0.administeredAt < $1.administeredAt }

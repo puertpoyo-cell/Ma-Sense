@@ -291,6 +291,18 @@ CloudKit은 모든 관계가 옵셔널이어야 한다. `Prescription.doses`·`D
 
 진료 기록 화면과 오늘 화면 "새 펜 받음"에서 만든다. 진료 기록을 지우면 그 진료의 받은 펜도 지운다. 내보내기 `penSupplies[]`.
 
+### TreatmentPause — 치료 쉬는 기간 (D54, SchemaV10 1.9.0)
+
+| 필드 | 타입 | 기본값 | 설명 |
+|---|---|---|---|
+| id | UUID | `UUID()` |  |
+| startDate | Date | `.now` | 쉬기 시작한 시각 |
+| endDate | Date? |  | 다시 시작한 시각. nil이면 지금 쉬는 중 |
+| endsTreatment | Bool | `false` | "치료 마침"으로 시작했으면 true. 동작은 같고 문구만 다르다 |
+| createdAt | Date | `.now` |  |
+
+처방과 관계 없이 날짜 구간만 둔다(기존 모델을 바꾸지 않으려고). 규칙은 RULES.md R29. 워치 저장소에도 들어간다(처방·투약·컨디션과 함께). 전체 삭제 때 지우고, 내보내기 파일에는 아직 담지 않는다(`formatVersion` 그대로, 교체 가져오기에서도 남긴다).
+
 ### UserSettings — 단일 레코드
 
 | 필드 | 타입 | 기본값 | 설명 |
@@ -379,6 +391,7 @@ enum MasenseMigrationPlan: SchemaMigrationPlan {
 - V4 (D7, 2026-10-23 사람 결정): `UserSettings` 체중 알림 필드(기본값 있음·옵셔널) 추가 → 경량 이전. V2·V3의 `UserSettings`는 `SchemaV2.UserSettings` 고정 사본으로 바꿨다 (저장 속성은 그때와 같음)
 - V6 (D20, 2026-10-27 사람 결정): `ClinicVisit`·`LabResult`·`ClinicPhoto` 새 모델(서로의 관계만) → 경량 이전. 기존 모델은 바뀌지 않아 고정 사본 없음. 스키마 1.5.0
 - V7 (N-E3, 2026-10-29 사람 승인): `HabitCheck.note` 옵셔널 추가 → 경량 이전. V1~V6는 `SchemaV1.HabitCheck` 고정 사본. 스키마 1.6.0
+- V10 (D54, 2026-12-09 사람 결정): 관계 없는 `TreatmentPause` 모델 추가 → 경량 이전. 기존 모델은 바뀌지 않아 고정 사본 없음. 스키마 1.9.0. CloudKit 운영 스키마 배포 필요(TESTFLIGHT.md 7)
 - `Symptom.hairShedding` 추가 (D20): 문자열 rawValue라 스키마 변경 없음
 - `SchemaTests`: unique 없음, 열거형 rawValue 디스크 왕복, 모르는 rawValue 기본값, 설정 기본값, V1 저장소 → 지금 스키마 이전, V2 저장소 → V3 이전, V3 저장소 → V4 이전
 
