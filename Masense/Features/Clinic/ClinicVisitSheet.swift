@@ -15,8 +15,10 @@ struct ClinicVisitSheet: View {
         var unit: String
         var note = ""
 
+        /// "nan"·"inf"도 Double로 읽히므로 유한한 숫자만 받는다 (그래프 눈금·리포트에서 깨지지 않게)
         var value: Double? {
             Double(valueText.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: "."))
+                .flatMap { $0.isFinite ? $0 : nil }
         }
     }
 

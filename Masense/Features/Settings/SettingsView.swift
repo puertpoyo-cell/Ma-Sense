@@ -777,7 +777,8 @@ private struct SettingsForm: View {
         } header: {
             SectionHeaderText("settings.section.info")
         } footer: {
-            if AppConfig.isOpenBeta {
+            // TestFlight 빌드에서만. App Store 빌드에는 TestFlight 피드백 안내를 띄우지 않는다
+            if AppConfig.isOpenBeta, AppConfig.isTestFlightBuild {
                 Text("settings.info.openBeta \(AppConfig.buildNumber)")
             }
         }
