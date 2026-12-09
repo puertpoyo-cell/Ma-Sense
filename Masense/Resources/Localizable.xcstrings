@@ -20444,7 +20444,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld · %2$@ kg"
+            "value": "%1$#@arg1@ · %2$@ kg"
+          },
+          "substitutions": {
+            "arg1": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg entry"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg entries"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
