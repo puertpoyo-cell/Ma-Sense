@@ -1,0 +1,69 @@
+name: ASC screenshots
+
+# 가장 최근에 성공한 Screenshots 실행의 스토어 스크린샷(iPhone 6장, 워치 4장)을 App Store Connect에 올린다.
+# 손으로만 돈다. 아직 제출하지 않은 iOS 버전이 없으면 version 값으로 새로 만든다 (scripts/asc_screenshots.py)
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "제출 전 버전이 없을 때 새로 만들 버전 (예: 1.0)"
+        default: "1.0"
+      run_id:
+        description: "스크린샷을 가져올 Screenshots 실행 ID. 비우면 가장 최근 성공"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find screenshots run
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ID="${{ inputs.run_id }}"
+          if [ -z "$ID" ]; then
+            ID=$(gh api "repos/${{ github.repository }}/actions/workflows/screenshots.yml/runs?status=success&per_page=20" \
+              --jq '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch") | select(.conclusion == "success")] | map(.id) | .[]' \
+              | while read -r rid; do
+                  n=$(gh api "repos/${{ github.repository }}/actions/runs/$rid/artifacts" --jq '[.artifacts[].name] | map(select(. == "store-screenshots" or . == "watch-screenshots")) | length')
+                  if [ "$n" = 2 ]; then echo "$rid"; break; fi
+                done)
+          fi
+          echo "Using screenshots run $ID"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: store-screenshots
+          path: store
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: watch-screenshots
+          path: watch
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+
+      - run: ls -la store watch
+      - run: pip install --quiet "pyjwt[crypto]"
+      - name: Upload to App Store Connect
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          APP_ID: "6826698144"
+          VERSION: ${{ inputs.version }}
+          LOCALE: "ko"
+        run: python3 scripts/asc_screenshots.py
