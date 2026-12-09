@@ -9,6 +9,10 @@ on:
         description: "Xcode 버전 앞자리 (예: 26). 비우면 러너 기본 Xcode"
         required: false
         default: ""
+      audit:
+        description: "품질 점검: 모든 화면을 접근성 최대 글자·영어로도 찍는다 (true/false)"
+        required: false
+        default: "false"
   push:
 
 jobs:
@@ -108,6 +112,21 @@ jobs:
               shoot "ax-$route" "$route"
             done
             xcrun simctl ui "$UDID" content_size large || true
+          fi
+          # D55 품질 점검 (수동 실행 audit=true): 모든 화면을 접근성 최대 글자와 영어로
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.audit }}" = "true" ]; then
+            ALL="today settings history history.dose history.condition history.weight history.habits report sheet.dose sheet.condition sheet.protein sheet.strength sheet.backfill sheet.questions sheet.weightTrend sheet.import summary.packages symptomFlow info clinic sheet.clinicVisit coach.talk"
+            if xcrun simctl ui "$UDID" content_size accessibility-extra-extra-extra-large; then
+              for route in $ALL; do shoot "ax5-$route" "$route"; done
+              xcrun simctl ui "$UDID" content_size large || true
+            fi
+            for route in $ALL; do
+              xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+              xcrun simctl launch "$UDID" "$BUNDLE" -seedSampleData -route "$route" -AppleLanguages "(en)" -AppleLocale en_US > /dev/null
+              sleep 6
+              xcrun simctl io "$UDID" screenshot "shots/en-$route.png" > /dev/null
+              echo "captured en-$route"
+            done
           fi
 
       # 스토어용: 6장을 골라 캡션을 얹어 1320x2868로 (scripts/make_store_screenshots.py, docs/APP_STORE.md 2)
