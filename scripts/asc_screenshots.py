@@ -44,7 +44,16 @@ def token():
 TOKEN = token()
 
 
-def call(method, path, body=None):
+def call(method, path, body=None, retry=True):
+    # 2026-12-09 첫 실행에서 같은 토큰으로 가끔 401이 나왔다. 한 번 쉬고 다시 묻는다
+    status, found = _call(method, path, body)
+    if status == 401 and retry:
+        time.sleep(3)
+        status, found = _call(method, path, body)
+    return status, found
+
+
+def _call(method, path, body=None):
     data = json.dumps(body).encode() if body is not None else None
     request = urllib.request.Request(API + path, data=data, method=method)
     request.add_header("Authorization", "Bearer " + TOKEN)
