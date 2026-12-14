@@ -50,7 +50,11 @@ enum AppConfig {
     }
 
     /// 오픈 베타 동안 설정 > 정보에 안내 한 줄 (D22). 정식 출시 때 false로
-    static let isOpenBeta = true
+    static let isOpenBeta = false
+
+    /// D56 (2026-12-14 사람 결정): 1.0은 리포트 PDF 내보내기·테마를 구매 없이 연다. 인앱 상품은 1.0에 등록하지 않는다.
+    /// 유료는 1.1에서 (그때 false로 바꾸고 상품을 등록한다)
+    static let isLaunchFree = true
 
     /// D55: TestFlight로 받은 빌드인지 (영수증 이름이 sandboxReceipt). App Store 빌드에서 "TestFlight 피드백으로 보내 주세요"
     /// 안내가 보이지 않게 한다. Xcode로 직접 설치한 빌드는 영수증이 없어 false
@@ -59,9 +63,9 @@ enum AppConfig {
     }
 
     /// D48 (2026-11-09 사람 결정 "오픈 베타에는 무료"): 오픈 베타 동안은 리포트 PDF 내보내기·테마를 구매 없이 연다.
-    /// 구매 기록(`hasPurchasedPro`)은 그대로 두고 화면에서만 연다. 1.0에서 `isOpenBeta = false`면 유료로 돌아간다
+    /// 구매 기록(`hasPurchasedPro`)은 그대로 두고 화면에서만 연다. D56: 1.0은 `isLaunchFree`로 계속 연다
     static func isProUnlocked(hasPurchased: Bool) -> Bool {
-        hasPurchased || isOpenBeta
+        hasPurchased || isOpenBeta || isLaunchFree
     }
 
     /// D41 설정 맨 아래 관리자 이름

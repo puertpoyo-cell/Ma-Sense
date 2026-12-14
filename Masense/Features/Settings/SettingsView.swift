@@ -580,6 +580,9 @@ private struct SettingsForm: View {
         Section {
             if settings.hasPurchasedPro {
                 Text("settings.purchase.owned")
+            } else if AppConfig.isLaunchFree {
+                // D56 1.0은 구매 없이 무료
+                Text("settings.purchase.launchFree")
             } else if AppConfig.isOpenBeta {
                 // D48 오픈 베타 동안 무료
                 Text("settings.purchase.openBetaFree")
@@ -594,8 +597,10 @@ private struct SettingsForm: View {
                     }
                 }
             }
-            Button("settings.purchase.restore") {
-                Task { await restore() }
+            if !AppConfig.isLaunchFree {
+                Button("settings.purchase.restore") {
+                    Task { await restore() }
+                }
             }
             if let storeNotice {
                 NoticeLine(storeNotice)

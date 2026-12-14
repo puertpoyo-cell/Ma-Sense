@@ -57,9 +57,8 @@
 기록은 이 기기와 본인 iCloud에만 저장되며 운영자 서버로 전송되지 않습니다. Apple 건강 앱에서 읽은 데이터는 이 기기에만 둡니다. 회원가입이 없고, 분석·광고 도구를 쓰지 않습니다.
 ```
 
-- 마지막 문단(가격)은 결제 결정(B1·B2, 12-09 보류)에 따라 하나를 골라 맨 끝에 붙인다
-  - 유료 유지: `기록·알림·컨디션 체크는 모두 무료입니다. 리포트 PDF 내보내기와 리포트 테마는 한 번 구매로 쓸 수 있습니다.`
-  - 1.0 전부 무료: `모든 기능을 무료로 쓸 수 있습니다.`
+- 마지막 문단(가격): D56(2026-12-14 사람 결정 "1.0은 리포트 무료")에 따라 `모든 기능을 무료로 쓸 수 있습니다.`를 맨 끝에 붙인다
+  - 1.1에서 유료로 바꿀 때 쓸 문장(기록용): `기록·알림·컨디션 체크는 모두 무료입니다. 리포트 PDF 내보내기와 리포트 테마는 한 번 구매로 쓸 수 있습니다.`
 - 키워드에 넣은 "다이어트주사"는 설명에 쓰지 않는다 (약 홍보로 읽힐 수 있는 표현은 검색어에만, 2026-12-09 Han 승인 범위)
 
 ### 키워드 (100자 이내, 쉼표 구분, 약물명 금지)
@@ -163,7 +162,7 @@ This app is a personal record-keeping tool for adults with a doctor's prescripti
 - No account, no server, no analytics or ad SDKs. Records the user enters are stored on the device and in the user's private iCloud database (CloudKit) so their own devices stay in sync. The developer cannot access them.
 - HealthKit is read-only (body mass, body fat percentage, lean body mass, workouts, sleep, step count, water intake) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
 - Apple Watch app: shows the next scheduled day, logs a dose record, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.
-- In-app purchase: one non-consumable unlocks report PDF export and report themes. Restore is in Settings > Purchase and on the purchase sheet. Recording, reminders, and condition checks are free.
+- In-app purchase: No in-app purchases in this version. All features, including report PDF export and report themes, are free.
 
 To try it: complete onboarding (role notice, age confirmation, prescription), then use "투약 기록" on the Today tab, and open Records > Report. Onboarding can be completed without entering a prescription.
 ```
@@ -172,7 +171,7 @@ To try it: complete onboarding (role notice, age confirmation, prescription), th
 
 - [ ] COMPLIANCE.md 6 출시 전 확인 전부 (상표 검색, 명칭 검토, 가이드라인 재확인, 처리방침 게시, 출처 링크, 베타 안내문, 스크린샷)
 - [ ] `python3 scripts/compliance_check.py` 통과 (CI "금지선 점검" 녹색)
-- [ ] 인앱 구매 상품 등록·심사 제출 (스크린샷 포함), 상품 ID = `StoreService.productID`
+- [ ] 인앱 구매 상품 등록·심사 제출 (스크린샷 포함), 상품 ID = `StoreService.productID` — D56: 1.0은 등록하지 않음, 1.1에서
 - [x] HealthKit capability와 `NSHealthShareUsageDescription` 추가 (D3-a)
 - [ ] 스토어 설명에 HealthKit 사용 명시, 앱 개인정보 보호 항목에 건강·피트니스 데이터(기기 밖으로 수집 안 함) 확인
 - [ ] 앱 아이콘 1024×1024 확정 (확정안 "네이비 유리 M" 적용됨, DESIGN_SYSTEM.md 6)
@@ -265,7 +264,7 @@ This app is a personal record-keeping tool for adults with a doctor's prescripti
 - No account, no server, no analytics or ad SDKs. Records the user enters are stored on the device and in the user's private iCloud database (CloudKit) so their own devices stay in sync. The developer cannot access them.
 - HealthKit is read-only (body mass, body fat percentage, lean body mass, workouts, sleep, step count, water intake) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
 - Apple Watch app: shows the next scheduled day, logs a dose record, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.
-- In-app purchase: one non-consumable unlocks report PDF export and report themes. Restore is in Settings > Purchase and on the purchase sheet. Recording, reminders, and condition checks are free.
+- In-app purchase: No in-app purchases in this version. All features, including report PDF export and report themes, are free.
 
 To try it: complete onboarding (role notice, age confirmation, prescription), then use "투약 기록" on the Today tab, and open Records > Report. Onboarding can be completed without entering a prescription.
 

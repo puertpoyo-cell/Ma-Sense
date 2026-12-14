@@ -16714,6 +16714,23 @@
         }
       }
     },
+    "settings.purchase.launchFree": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report PDF export and themes are free."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "리포트 PDF 내보내기와 테마를 무료로 씁니다."
+          }
+        }
+      }
+    },
     "settings.purchase.openBetaFree": {
       "extractionState": "manual",
       "localizations": {

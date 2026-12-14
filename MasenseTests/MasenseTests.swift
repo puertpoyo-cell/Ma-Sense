@@ -76,7 +76,14 @@ struct FeedbackMailTests {
 struct OpenBetaUnlockTests {
     @Test func proUnlockedDuringOpenBetaOrWhenPurchased() {
         #expect(AppConfig.isProUnlocked(hasPurchased: true))
-        #expect(AppConfig.isProUnlocked(hasPurchased: false) == AppConfig.isOpenBeta)
+        #expect(AppConfig.isProUnlocked(hasPurchased: false) == (AppConfig.isOpenBeta || AppConfig.isLaunchFree))
+    }
+
+    // D56 1.0은 구매 없이 리포트 PDF·테마를 연다
+    @Test func launchFreeUnlocksWithoutPurchase() {
+        #expect(AppConfig.isLaunchFree)
+        #expect(!AppConfig.isOpenBeta)
+        #expect(AppConfig.isProUnlocked(hasPurchased: false))
     }
 }
 
