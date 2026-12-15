@@ -10,7 +10,7 @@
 | 12/10~12/12 | 소개 페이지 배포: Mac에서 `git pull origin main` 뒤 `cd ~/Developer/Ma-Sense/docs/privacy && npx vercel --prod` (처리방침과 같은 절차, 프로젝트 `masense-privacy`). https://masense-privacy.vercel.app/app 확인 | 3절 |
 | 12/10~12/12 | App Store Connect > 분석 > 획득 > 캠페인 > + 로 링크 하나 만들기(이름 `landing`). 생성된 링크의 `pt=` 숫자를 Claude에게 알려 주면 소개 페이지·캠페인 표에 넣는다 | 7절 |
 | 12/10~12/17 | 스토어 문구 입력: `APP_STORE.md` 7절 안내문을 브라우저 연결된 채팅방에 붙여 넣기 (부제·프로모션·설명·키워드·새로운 기능). 가격 문단은 결제 결정 뒤 | `APP_STORE.md` 1, 7 |
-| **12/15까지** | **피처링 추천 제출**: App Store Connect > 앱 > 피처링 > 추천(Nominations) > +. 출시 3주 전까지 내야 검토 대상이 된다 | 6.2절 |
+| **12/15까지** (2026-12-16 제출함) | **피처링 추천 제출**: App Store Connect > 앱 > 피처링 > 추천(Nominations) > +. 출시 3주 전까지 내야 검토 대상이 된다 | 6.2절 |
 | 12/18 | 심사 제출, "수동으로 이 버전 출시" | `APP_STORE.md` 6 |
 | 12/22, 12/29 저녁 | 출시 예고 글 2편 게시 (스레드·인스타·블로그) | `marketing/POSTS.md` t1·t2 |
 | 출시일 | ① App Store에서 "출시" ② 소개 페이지 출시일 확인(3절) ③ 출시 글 게시 ④ 베타 테스터 안내 ⑤ 디스콰이엇·긱뉴스 글 | 6절 |
