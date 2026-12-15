@@ -55,9 +55,11 @@
 의사의 처방을 받은 만 19세 이상 성인을 위한 기록 도구입니다.
 
 기록은 이 기기와 본인 iCloud에만 저장되며 운영자 서버로 전송되지 않습니다. Apple 건강 앱에서 읽은 데이터는 이 기기에만 둡니다. 회원가입이 없고, 분석·광고 도구를 쓰지 않습니다.
+
+모든 기능을 무료로 쓸 수 있습니다.
 ```
 
-- 마지막 문단(가격): D56(2026-12-14 사람 결정 "1.0은 리포트 무료")에 따라 `모든 기능을 무료로 쓸 수 있습니다.`를 맨 끝에 붙인다
+- 마지막 문단(가격, 2026-12-15 위 블록에 반영): D56(2026-12-14 사람 결정 "1.0은 리포트 무료")에 따라 `모든 기능을 무료로 쓸 수 있습니다.`를 맨 끝에 붙인다
   - 1.1에서 유료로 바꿀 때 쓸 문장(기록용): `기록·알림·컨디션 체크는 모두 무료입니다. 리포트 PDF 내보내기와 리포트 테마는 한 번 구매로 쓸 수 있습니다.`
 - 키워드에 넣은 "다이어트주사"는 설명에 쓰지 않는다 (약 홍보로 읽힐 수 있는 표현은 검색어에만, 2026-12-09 Han 승인 범위)
 
@@ -116,7 +118,7 @@
 베타에서 쓰시던 기록은 그대로 이어집니다.
 ```
 
-- 처음 받는 사람에게는 이 칸이 보이지 않고, 베타에서 넘어온 사람과 업데이트 목록에서 보인다
+- 1.0은 App Store에 처음 내는 버전이라 App Store Connect에 이 칸이 아예 없다 (첫 버전에는 "이번 버전의 새로운 기능"을 받지 않는다). 1.0.1부터 쓴다. TestFlight 베타 테스터에게는 "테스트할 내용"(`docs/asc/what-to-test.txt`)으로 전한다
 
 ## 2. 스크린샷
 
@@ -146,11 +148,15 @@
 ## 3. 앱 개인정보 보호 (App Store Connect "App Privacy")
 
 - 데이터 수집: **수집하지 않음 (Data Not Collected)**. 서버·분석·광고 SDK 없음
-- 개인정보 처리방침 URL: `docs/privacy/index.html` 게시 후 입력 (`AppConfig.privacyPolicyURL`과 같게)
+- 개인정보 처리방침 URL: `https://masense-privacy.vercel.app/` (`AppConfig.privacyPolicyURL`과 같게). 원본은 `docs/privacy/index.html`, 시행 2026-12-09본을 `npx vercel --prod`로 재배포한 뒤 입력
+- 지원 URL (필수): `https://masense-privacy.vercel.app/app` (소개 페이지, 바닥에 "문의" 메일 링크). 마케팅 URL(선택)도 같은 주소
+- 건강 앱(HealthKit)에서 읽는 값, 카메라 사진(기기 안에서 글자·반찬 읽기, 식사 사진 저장 안 함), 기기 안 언어 모델(마선생 묻기 분류) 모두 기기 밖으로 나가지 않으므로 "수집"이 아니다. iCloud 비공개 DB는 개발자가 접근할 수 없으므로 역시 수집이 아니다 (Apple 정의: 개발자나 제3자가 접근할 수 있게 기기 밖으로 보내는 것)
 
 ## 4. 연령 등급
 
-- 설문에서 의료/치료 정보 항목은 COMPLIANCE.md 4.1 방향(드문/경미한 의료/치료 정보)으로 답하고, 최종 등급은 App Store Connect 설문 결과를 따른다
+- 2025-07부터 등급이 4+·9+·13+·16+·18+ 다섯 단계이고, 설문에 "의료 또는 건강 주제" 같은 새 질문이 있다 (2026-01-31부터 답하지 않으면 제출이 막힘)
+- 설문에서 의료/치료 정보 항목은 COMPLIANCE.md 4.1 방향(드문/경미한 의료/치료 정보)으로 답하고, 계산된 등급을 따른다
+- 권장(2026-12-15): 설문 끝의 "연령 등급 재정의"로 **18+**를 고른다. 앱이 온보딩에서 만 19세 이상 성인만 쓰도록 고지하므로 스토어 등급도 맞춘다 (등급은 올릴 수만 있고 내릴 수는 없다)
 - 앱 자체 고지: 온보딩에서 "의사의 처방을 받은 만 19세 이상 성인" 확인
 
 ## 5. 심사 메모 (App Review Information > Notes)
@@ -160,8 +166,10 @@ This app is a personal record-keeping tool for adults with a doctor's prescripti
 
 - It gives no medical advice, diagnosis, dosage recommendation, or treatment suggestions. All health guidance ends with "consult your doctor".
 - No account, no server, no analytics or ad SDKs. Records the user enters are stored on the device and in the user's private iCloud database (CloudKit) so their own devices stay in sync. The developer cannot access them.
-- HealthKit is read-only (body mass, body fat percentage, lean body mass, workouts, sleep, step count, water intake) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
-- Apple Watch app: shows the next scheduled day, logs a dose record, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.
+- HealthKit is read-only (body mass, body fat percentage, lean body mass, biological sex for the body map figure, workouts, sleep, step count, water intake) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
+- Camera (optional): reads text from a lab result sheet or guesses food types from a meal photo, on the device with the Vision framework. Meal photos are not saved.
+- Coach chat (the face button on the Today tab): when the user types a question, an on-device Apple Foundation Models session only sorts the typed question into a fixed topic; every reply is pre-written text in the app. Questions about medicine, dose, prescription, or worrying symptoms always get "Please ask your doctor". Nothing leaves the device.
+- Apple Watch app: shows the next scheduled day, logs a dose record and a post-dose condition check, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.
 - In-app purchase: No in-app purchases in this version. All features, including report PDF export and report themes, are free.
 
 To try it: complete onboarding (role notice, age confirmation, prescription), then use "투약 기록" on the Today tab, and open Records > Report. Onboarding can be completed without entering a prescription.
@@ -187,7 +195,7 @@ App Store Connect에서 iOS 앱 "마선생"의 1.0 버전 배포 페이지를 �
 페이지: https://appstoreconnect.apple.com/apps/6826698144/distribution/ios/version/inflight
 
 [이 앱]
-주 1회 주사 치료를 받는 성인이 투약 날짜·부위, 투약 후 컨디션, 체중을 기록하고 진료 전 리포트 한 장으로 정리하는 iOS 기록 앱. 의학적 조언·판단을 하지 않는다. 지금은 TestFlight 오픈 베타(0.7) 중이고, 정식 출시는 2026년 말 목표다.
+주 1회 주사 치료를 받는 성인이 투약 날짜·부위, 투약 후 컨디션, 체중을 기록하고 진료 전 리포트 한 장으로 정리하는 iOS 기록 앱. 의학적 조언·판단을 하지 않는다. 1.0은 모든 기능 무료(인앱 구매 없음), 2026-12-18 심사 제출, 2027-01-05 출시 예정이다.
 
 [꼭 지킬 것]
 1. 채우고 "저장"까지만 한다. "심사에 추가", "심사 제출", 가격 변경, 앱 삭제, 빌드 제거는 누르지 않는다. 필요해 보이면 멈추고 나에게 묻는다.
@@ -236,7 +244,7 @@ App Store Connect에서 iOS 앱 "마선생"의 1.0 버전 배포 페이지를 �
 
 기록은 이 기기와 본인 iCloud에만 저장되며 운영자 서버로 전송되지 않습니다. Apple 건강 앱에서 읽은 데이터는 이 기기에만 둡니다. 회원가입이 없고, 분석·광고 도구를 쓰지 않습니다.
 
-(가격 문단: 1절 "설명" 아래 두 안 중 정해진 것을 맨 끝에 붙인다. 정해지지 않았으면 붙이지 말고 나에게 묻는다)
+모든 기능을 무료로 쓸 수 있습니다.
 
 [키워드]
 다이어트주사,비만치료,주사부위,펜주사,주사기록,투약기록,투약알림,주사알림,부작용기록,컨디션기록,체중기록,단백질,근력운동,진료기록,진료준비,주1회,애플워치
@@ -262,8 +270,10 @@ This app is a personal record-keeping tool for adults with a doctor's prescripti
 
 - It gives no medical advice, diagnosis, dosage recommendation, or treatment suggestions. All health guidance ends with "consult your doctor".
 - No account, no server, no analytics or ad SDKs. Records the user enters are stored on the device and in the user's private iCloud database (CloudKit) so their own devices stay in sync. The developer cannot access them.
-- HealthKit is read-only (body mass, body fat percentage, lean body mass, workouts, sleep, step count, water intake) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
-- Apple Watch app: shows the next scheduled day, logs a dose record, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.
+- HealthKit is read-only (body mass, body fat percentage, lean body mass, biological sex for the body map figure, workouts, sleep, step count, water intake) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
+- Camera (optional): reads text from a lab result sheet or guesses food types from a meal photo, on the device with the Vision framework. Meal photos are not saved.
+- Coach chat (the face button on the Today tab): when the user types a question, an on-device Apple Foundation Models session only sorts the typed question into a fixed topic; every reply is pre-written text in the app. Questions about medicine, dose, prescription, or worrying symptoms always get "Please ask your doctor". Nothing leaves the device.
+- Apple Watch app: shows the next scheduled day, logs a dose record and a post-dose condition check, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.
 - In-app purchase: No in-app purchases in this version. All features, including report PDF export and report themes, are free.
 
 To try it: complete onboarding (role notice, age confirmation, prescription), then use "투약 기록" on the Today tab, and open Records > Report. Onboarding can be completed without entering a prescription.
@@ -274,8 +284,11 @@ To try it: complete onboarding (role notice, age confirmation, prescription), th
 [지금은 채우지 않고 남겨 둘 것 — 건드리지 말고 목록으로만 알려 줘]
 - 스크린샷: Actions "ASC screenshots"로 올린다 (2절). 이 안내문으로는 건드리지 않는다
 - 빌드 선택: 출시 후보 빌드가 정해지면 내가 고른다
-- 인앱 구매(상품 ID com.masense.pro, 비소모성 1종): 아직 등록 전. 등록 화면이 필요하면 어디서 하는지만 알려 줘
-- 연령 등급 설문, 앱이 수집하는 개인정보("데이터를 수집하지 않음"으로 답할 예정), 카테고리, 가격: 해당 화면으로 가기 전에 나에게 확인
+- 인앱 구매: 1.0에는 등록하지 않는다 (D56, 1.1에서 com.masense.pro). 인앱 구매 칸은 비워 둔다
+- 연령 등급 설문(18+로 재정의 예정, 4절), 앱이 수집하는 개인정보("데이터를 수집하지 않음"), 카테고리(추천: 주 건강 및 피트니스, 부 의료. Han 확인 전), 가격(무료): 해당 화면으로 가기 전에 나에게 확인
+
+[지원 URL]
+https://masense-privacy.vercel.app/app
 
 [끝나면]
 채운 칸, 남은 칸, 내가 정해 줘야 할 것을 표로 정리해 줘. 심사 제출 버튼은 누르지 않는다.
