@@ -188,7 +188,7 @@ To try it: complete onboarding (role notice, age confirmation, prescription), th
 
 ### 2026-12-16 App Store Connect 입력 기록 (Han "전부 진행", "직접 크롬에다 제출")
 
-- 1.0 페이지: 프로모션 텍스트·설명·키워드는 1절, 지원·마케팅 URL `https://masense-privacy.vercel.app/app`, 저작권 `2026 Hanpark`, 로그인 필요 끔, 심사 연락처(박종한), 심사 메모 5절, 빌드 1.0 (51), 수동 출시
+- 1.0 페이지: 프로모션 텍스트·설명·키워드는 1절, 지원·마케팅 URL `https://masense-privacy.vercel.app/app`, 저작권 `2026 Hanpark`, 로그인 필요 끔, 심사 연락처(박종한), 심사 메모 5절, 빌드 1.0 (51), 출시는 2027-01-05 7:00 KST 예약 자동 출시 (2026-12-16 Han 결정, 처음엔 수동)
 - 앱 정보: 부제 1절, 카테고리 건강 및 피트니스 / 의료, 콘텐츠 권한 "타사 콘텐츠 없음", 연령 등급(앱 내 제어·제공 기능 전부 없음, 의료 또는 치료 정보 "드문", 건강 또는 웰빙 주제 "예", 나머지 없음 → 계산 13+, 18+로 재정의)
 - 개인정보: 처리방침 URL `https://masense-privacy.vercel.app/`, "데이터를 수집하지 않음" 게시
 - 가격 무료($0), 판매 국가 **대한민국만** (EU 거래자 신고·중국 보안 평가·AIGC 신고 대상에서 빠짐. 다른 나라는 나중에 추가), Apple Silicon Mac·Vision Pro 배포 끔 (HealthKit이 없는 환경)
