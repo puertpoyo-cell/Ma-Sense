@@ -40,6 +40,16 @@ struct MasenseApp: App {
            (try? container.mainContext.fetchCount(FetchDescriptor<Prescription>())) == 0 {
             try? SampleData.seed(into: container.mainContext)
         }
+        // TESTFLIGHT.md 7: 실행 인자 -initCloudKitSchema로 띄우면 설정 버튼을 누르지 않아도 개발 환경 스키마를 만든다
+        // (Mac에서 devicectl로 실기기에 띄울 때). 결과는 콘솔에 "CloudKitSchema:" 한 줄
+        if ProcessInfo.processInfo.arguments.contains("-initCloudKitSchema") {
+            do {
+                try CloudKitSchemaInitializer.run()
+                print("CloudKitSchema: created")
+            } catch {
+                print("CloudKitSchema: failed \(error)")
+            }
+        }
         #endif
     }
 
