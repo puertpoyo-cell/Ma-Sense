@@ -106,7 +106,8 @@ enum AppConfig {
         #else
         let process = ProcessInfo.processInfo
         if process.environment["XCTestConfigurationFilePath"] != nil { return false }
-        #if DEBUG
+        #if DEBUG && !os(watchOS)
+        // ScreenshotRoute는 iOS 앱에만 있다 (워치 Debug 빌드가 깨지지 않게)
         if ScreenshotRoute.current != nil || process.arguments.contains("-seedSampleData") { return false }
         #endif
         return true
