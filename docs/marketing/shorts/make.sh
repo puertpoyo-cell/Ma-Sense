@@ -5,7 +5,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../../.." && pwd)"
 SHOTS="$(cd "$1" && pwd)"; OUT="$(mkdir -p "$2" && cd "$2" && pwd)"
-W="$(mktemp -d)"; cp "$HERE"/{clip.html,clips.js,render.js} "$W/"
+W="$(mktemp -d)"; cp "$HERE"/{clip.html,clips.js,render.js,music.py} "$W/"
 mkdir -p "$W/fonts" "$W/img"
 curl -s "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=block" -A "Mozilla/5.0 Chrome/120" > "$W/fonts/orig.css"
 grep -o 'https://[^)]*' "$W/fonts/orig.css" | sort -u | (cd "$W/fonts" && xargs -P 16 -n 1 curl -s -O)
@@ -21,6 +21,10 @@ for f in glob.glob(src + '/watch/*.png'):
 P
 cp "$REPO/docs/privacy/app/img/icon.png" "$REPO"/docs/design/coach/*.svg "$W/img/"
 mkdir -p "$OUT"
-for c in launch clinic privacy; do node "$W/render.js" "$c" "$OUT/$c.mp4"; done
-for c in launch clinic site privacy; do node "$W/render.js" "$c:after" "$OUT/$c-after.mp4"; done
+# 영상(무음) → 배경음악(music.py, 클립 길이) 입히기
+mux() { node "$W/render.js" "$1" "$W/v.mp4"
+  d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$W/v.mp4"); python3 "$W/music.py" "$W/m.wav" "$d" >/dev/null
+  ffmpeg -loglevel error -y -i "$W/v.mp4" -i "$W/m.wav" -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$2"; }
+for c in launch clinic privacy; do mux "$c" "$OUT/$c.mp4"; done
+for c in launch clinic site privacy; do mux "$c:after" "$OUT/$c-after.mp4"; done
 echo "made clips in $OUT"
