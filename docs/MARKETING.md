@@ -12,10 +12,11 @@
 | 12/10~12/17 | 스토어 문구 입력: `APP_STORE.md` 7절 안내문을 브라우저 연결된 채팅방에 붙여 넣기 (부제·프로모션·설명·키워드·새로운 기능). 가격 문단은 결제 결정 뒤 | `APP_STORE.md` 1, 7 |
 | **12/15까지** (2026-12-16 제출함) | **피처링 추천 제출**: App Store Connect > 앱 > 피처링 > 추천(Nominations) > +. 출시 3주 전까지 내야 검토 대상이 된다 | 6.2절 |
 | 12/18 | 심사 제출, "수동으로 이 버전 출시" | `APP_STORE.md` 6 |
-| 12/22, 12/29 저녁 | 출시 예고 글 2편 게시 (스레드·인스타·블로그) | `marketing/POSTS.md` t1·t2 |
+| 12/22, 12/29 저녁 | 출시 예고 글 2편 게시 (스레드·인스타·블로그) + 숏폼 `clinic`·`privacy` (릴스·쇼츠) | `marketing/POSTS.md` t1·t2, `marketing/SHORTS.md` |
 | 출시일 | ① App Store에서 "출시" ② 소개 페이지 출시일 확인(3절) ③ 출시 글 게시 ④ 베타 테스터 안내 ⑤ 디스콰이엇·긱뉴스 글 | 6절 |
 | 출시 주 | 의원 키트 인쇄·전달 (다니는 의원부터) | 4절 |
 | 1/13부터 매주 화요일 | 정보 글 1편 게시 (7편 준비됨) | 5절 |
+| 1/9~1/30 매주 금요일 | 숏폼 1편 게시 (`-after` 4편) | `marketing/SHORTS.md` 2절 |
 | 출시 2주 뒤 | 분석 확인: 캠페인별 첫 다운로드, 검색 유입 키워드 → 키워드 교체는 1.1 제출 때 | 8절 |
 
 자료 파일(PDF·PNG)은 프로젝트 파일 `marketing/` 폴더에 있다. 원본(HTML·원고)은 이 저장소 `docs/marketing/`.
@@ -86,6 +87,10 @@
 - 원고 고치기: `scripts/marketing_posts.py`의 `POSTS` → `python3 scripts/marketing_posts.py md > docs/marketing/POSTS.md`, 카드는 `python3 scripts/marketing_posts.py html <폴더> && node scripts/render_cards.js <폴더>`
 - 해시태그 "#다이어트주사"는 쓰지 않았다. Han이 허용한 범위는 스토어 키워드다. 쓰고 싶으면 Han이 정한다
 - 댓글 대응: 약 이름·가격·구매처·증상 질문에는 "앱은 기록만 돕습니다. 처방·구매·증상은 의료진과 상의하세요" 한 줄
+
+### 5.1 숏폼 클립
+
+릴스·쇼츠용 세로 영상 7편(출시 전 3, 출시 뒤 4)과 캡션·일정은 `docs/marketing/SHORTS.md`, 영상은 프로젝트 파일 `marketing/shorts/`. 출시일에는 `launch.mp4`도 함께 올린다.
 
 ## 6. 출시일 준비 (M5)
 

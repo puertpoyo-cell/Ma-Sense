@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/noto.css">
+<style>
+html,body{margin:0;background:#0B1220}
+#stage{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:"Noto Sans KR",sans-serif;color:#F2F5FA;word-break:keep-all;
+  background:#0B1220}
+#glow{position:absolute;inset:-200px;background:radial-gradient(900px 800px at 20% 10%,rgba(127,179,255,.16),transparent 70%),radial-gradient(800px 700px at 90% 95%,rgba(86,117,218,.14),transparent 70%)}
+.el{position:absolute;left:0;top:0;z-index:5;will-change:transform,opacity;opacity:0}
+.t{width:900px;text-align:center}
+.h{font-size:88px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.m{font-size:64px;font-weight:700;line-height:1.35}
+.s{font-size:44px;font-weight:500;line-height:1.5;color:#C9D3E3}
+.xs{font-size:32px;font-weight:400;line-height:1.5;color:#7D8AA3}
+.lab{font-size:38px;font-weight:500;color:#7FB3FF;letter-spacing:.04em}
+.acc{color:#7FB3FF}
+.el.phone,.el.watch{z-index:1}
+#shade{position:absolute;left:0;top:0;width:1080px;height:610px;z-index:3;background:linear-gradient(#0B1220 0%,#0B1220 80%,rgba(11,18,32,0));pointer-events:none}
+.phone{width:660px;border-radius:66px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.06)}
+.phone img{display:block;width:100%}
+.watch{width:420px;height:514px;border-radius:120px;background:#000;padding:44px;box-sizing:content-box;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 6px #2A2F3A,0 0 0 9px #444B59}
+.watch img{width:420px;height:514px;border-radius:70px;display:block}
+.icon{width:220px;height:220px;border-radius:50px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.coach{width:260px;height:260px}
+.pill{display:inline-block;font-size:40px;font-weight:500;padding:18px 40px;border-radius:999px;background:rgba(127,179,255,.14);color:#BFD7FF;border:1px solid rgba(127,179,255,.35)}
+</style></head>
+<body><div id="stage"><div id="glow"></div><div id="shade"></div></div>
+<script src="clips.js"></script>
+<script>
+const W=1080,H=1920;
+const clip=CLIPS[new URLSearchParams(location.search).get('clip')];
+window.DURATION=clip.dur;
+const stage=document.getElementById('stage');
+const els=clip.els.map(e=>{const d=document.createElement('div');d.className='el '+(e.cls||'');d.innerHTML=e.html;stage.appendChild(d);return {d,keys:e.keys}});
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function val(keys,p,t,def){
+  const k=keys.filter(k=>p in k[1]);if(!k.length)return def;
+  if(t<=k[0][0])return k[0][1][p];
+  for(let i=0;i<k.length-1;i++){const a=k[i],b=k[i+1];if(t<=b[0]){const f=ease((t-a[0])/(b[0]-a[0]||1));return a[1][p]+(b[1][p]-a[1][p])*f}}
+  return k[k.length-1][1][p];
+}
+window.render=function(t){
+  for(const e of els){
+    const o=val(e.keys,'o',t,1),x=val(e.keys,'x',t,540),y=val(e.keys,'y',t,960),s=val(e.keys,'s',t,1),r=val(e.keys,'r',t,0);
+    e.d.style.opacity=o;e.d.style.display=o<=0.001?'none':'block';
+    e.d.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${s}) rotate(${r}deg)`;
+  }
+  document.getElementById('glow').style.transform=`translate(${Math.sin(t/3)*40}px,${Math.cos(t/4)*30}px)`;
+};
+render(0);
+</script></body></html>
