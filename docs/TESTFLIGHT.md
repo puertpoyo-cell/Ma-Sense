@@ -88,7 +88,7 @@ GitHub 러너는 매번 빈 키체인이라, 클라우드 서명이 실행마다
 **TestFlight 빌드는 iCloud "운영(Production)" 환경을 쓴다. 운영 환경에 기록 종류(스키마)를 한 번 올려야 기록이 오간다.** 순서대로:
 1. Mac Xcode에서 Masense 스킴, 실기기 iPhone을 골라 실행(▶, Debug). 처음이면 Xcode가 iCloud 컨테이너를 개발자 계정에 등록한다 (Signing & Capabilities에 iCloud가 보이면 됨. 빨간 오류가 있으면 Try Again)
 2. 앱 설정 > 데이터 맨 아래 **CloudKit schema (dev)** 를 한 번 누른다 → "CloudKit schema created"
-   - 누르지 않고: Debug 빌드를 실행 인자 `-initCloudKitSchema`로 띄우면 시작할 때 만들고 콘솔에 `CloudKitSchema: created`를 찍는다 (`xcrun devicectl device process launch --console --device <id> com.masense.app -initCloudKitSchema`)
+   - 누르지 않고: Debug 빌드를 실행 인자 `-initCloudKitSchema`로 띄우면 시작할 때 만들고 콘솔에 `CloudKitSchema: created`를 찍는다 (`xcrun devicectl device process launch --console --device <id> com.masense.app -initCloudKitSchema`). `-route today`를 함께 주면 그 실행에서 실제 기록이 개발 iCloud로 동기화되지 않는다. 성공 줄 직후 앱이 "no persistent stores"로 종료될 수 있다(Debug 전용, 스키마는 만들어짐). 끝나면 앱을 열기 전에 TestFlight로 다시 설치
 3. [CloudKit Console](https://icloud.developer.apple.com) > `iCloud.com.puertpoyo.masense` > Schema > **Deploy Schema Changes...** > Deploy
 4. TestFlight 빌드를 두 iPhone에 설치, 둘 다 기기 설정 > Apple ID > iCloud > (iCloud를 사용하는 앱 모두 보기) > 마선생 켜짐 확인. 첫 동기화는 몇 분
 5. 처리방침이 "개인 iCloud에 저장"으로 바뀌었으니 Vercel 재배포 (2-1 절차: `cd docs/privacy && npx vercel --prod`)
