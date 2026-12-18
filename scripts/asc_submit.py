@@ -117,7 +117,22 @@ def main():
 
     status, items = call("GET", f"/v1/reviewSubmissions/{sub_id}/items?limit=10")
     for item in items.get("data", []):
-        print(f"제출 항목: {item['attributes'].get('state')}")
+        state = item["attributes"].get("state")
+        print(f"제출 항목: {state}")
+        if state == "REJECTED":
+            # 반려된 항목은 고쳤다고 표시(resolved)해야 다시 제출된다. 안 되면 빼고 새로 넣는다
+            status, _ = call("PATCH", f"/v1/reviewSubmissionItems/{item['id']}", {"data": {
+                "type": "reviewSubmissionItems", "id": item["id"], "attributes": {"resolved": True}}})
+            print(f"반려 항목 해결 표시: {status}")
+            if status >= 300:
+                status, _ = call("PATCH", f"/v1/reviewSubmissionItems/{item['id']}", {"data": {
+                    "type": "reviewSubmissionItems", "id": item["id"], "attributes": {"removed": True}}})
+                print(f"반려 항목 빼기: {status}")
+                status, _ = call("POST", "/v1/reviewSubmissionItems", {"data": {
+                    "type": "reviewSubmissionItems",
+                    "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub_id}},
+                                      "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}}}})
+                print(f"버전 다시 넣기: {status}")
 
     status, done = call("PATCH", f"/v1/reviewSubmissions/{sub_id}", {"data": {
         "type": "reviewSubmissions", "id": sub_id, "attributes": {"submitted": True}}})
