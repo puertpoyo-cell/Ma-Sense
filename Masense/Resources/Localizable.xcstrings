@@ -8898,7 +8898,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "건강 앱"
+            "value": "Apple 건강"
           }
         }
       }
@@ -11909,7 +11909,24 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Health 연동"
+            "value": "Apple 건강 연동"
+          }
+        }
+      }
+    },
+    "onboarding.permissions.healthBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masense uses Apple Health (HealthKit) to read your weight, body fat percentage, lean body mass, workouts, sleep, step count, water intake, and sex. It only reads, never writes to Apple Health, and what it reads stays on this device."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마선생은 Apple 건강(HealthKit)에서 체중, 체지방률, 제지방량, 운동, 잠, 걸음 수, 물 섭취와 성별을 읽어 기록 탭과 진료 전 리포트에 보여 줍니다. 읽기만 하고 Apple 건강에 쓰지 않으며, 읽은 내용은 이 기기에만 둡니다."
           }
         }
       }
@@ -11943,7 +11960,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "알림과 연동"
+            "value": "알림과 Apple 건강"
           }
         }
       }
@@ -15910,6 +15927,23 @@
         }
       }
     },
+    "settings.health.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masense reads weight, body fat percentage, lean body mass, workouts, sleep, step count, water intake, and sex from Apple Health (HealthKit). It never writes to Apple Health. To change what it reads, open the Settings app > Health > Data Access & Devices > Masense."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마선생은 Apple 건강(HealthKit)에서 체중, 체지방률, 제지방량, 운동, 잠, 걸음 수, 물 섭취와 성별을 읽습니다. Apple 건강에 쓰지는 않습니다. 읽을 항목은 설정 앱 > 건강 > 데이터 접근 및 기기 > 마선생에서 바꿀 수 있습니다."
+          }
+        }
+      }
+    },
     "settings.health.notConnected": {
       "extractionState": "manual",
       "localizations": {
@@ -15956,7 +15990,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다시 불러오기"
+            "value": "Apple 건강에서 다시 불러오기"
           }
         }
       }
@@ -16697,23 +16731,6 @@
         }
       }
     },
-    "settings.purchase.nothingToRestore": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "There is no purchase to restore."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "복원할 구매 내역이 없습니다."
-          }
-        }
-      }
-    },
     "settings.purchase.launchFree": {
       "extractionState": "manual",
       "localizations": {
@@ -16727,6 +16744,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "리포트 PDF 내보내기와 테마를 무료로 씁니다."
+          }
+        }
+      }
+    },
+    "settings.purchase.nothingToRestore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no purchase to restore."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복원할 구매 내역이 없습니다."
           }
         }
       }
@@ -16964,7 +16998,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "연동"
+            "value": "Apple 건강"
           }
         }
       }
@@ -19144,7 +19178,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "건강 앱 연결하기 (체중·운동·잠 자동)"
+            "value": "Apple 건강 연결하기 (체중·운동·잠 자동)"
           }
         }
       }

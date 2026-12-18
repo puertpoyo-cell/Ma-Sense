@@ -167,6 +167,7 @@ This app is a personal record-keeping tool for adults with a doctor's prescripti
 - It gives no medical advice, diagnosis, dosage recommendation, or treatment suggestions. All health guidance ends with "consult your doctor".
 - No account, no server, no analytics or ad SDKs. Records the user enters are stored on the device and in the user's private iCloud database (CloudKit) so their own devices stay in sync. The developer cannot access them.
 - HealthKit is read-only (body mass, body fat percentage, lean body mass, biological sex for the body map figure, workouts, sleep, step count, water intake) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
+- Where HealthKit is identified in the app (guideline 2.5.1): onboarding page 4 "알림과 Apple 건강" explains that the app reads Apple Health (HealthKit) data and lists each data type, next to the "Apple 건강 연동" button. Settings > "Apple 건강" section shows the connection status and the same list of data types read from HealthKit. Records from HealthKit are labeled "Apple 건강" in the Records tab and the report.
 - Camera (optional): reads text from a lab result sheet or guesses food types from a meal photo, on the device with the Vision framework. Meal photos are not saved.
 - Coach chat (the face button on the Today tab): when the user types a question, an on-device Apple Foundation Models session only sorts the typed question into a fixed topic; every reply is pre-written text in the app. Questions about medicine, dose, prescription, or worrying symptoms always get "Please ask your doctor". Nothing leaves the device.
 - Apple Watch app: shows the next scheduled day, logs a dose record and a post-dose condition check, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.
@@ -194,6 +195,7 @@ To try it: complete onboarding (role notice, age confirmation, prescription), th
 - 가격 무료($0), 판매 국가 **대한민국만** (EU 거래자 신고·중국 보안 평가·AIGC 신고 대상에서 빠짐. 다른 나라는 나중에 추가), Apple Silicon Mac·Vision Pro 배포 끔 (HealthKit이 없는 환경)
 - 앱 규정 준수: 규제 대상 의료 기기 "아니요"
 - 2026-12-16 03:34 KST 심사 제출. 같은 시각 피처링 요청 "Masense 1.0 launch (Korea)" 제출 (앱 출시, 2027-01-05, 대한민국, iPhone·watchOS)
+- 2026-12-17 심사 지적 (1.0 (51), iPad Air 11 M3): 가이드라인 2.5.1, HealthKit 기능을 앱 화면에서 분명히 밝히지 않음. 대응 1.0 (52): 온보딩 4쪽 제목 "알림과 Apple 건강"과 HealthKit에서 읽는 항목 안내, 설정 섹션 이름 "Apple 건강"과 같은 안내 푸터, 기록·첫걸음 문구의 "건강 앱"을 "Apple 건강"으로 통일. 심사 메모에 위치 안내 한 줄 추가 (5절)
 
 ## 7. 배포 페이지 채우기 — 다른 채팅방에 붙여 넣는 안내문 (2026-11-12 사람 요청)
 
@@ -280,6 +282,7 @@ This app is a personal record-keeping tool for adults with a doctor's prescripti
 - It gives no medical advice, diagnosis, dosage recommendation, or treatment suggestions. All health guidance ends with "consult your doctor".
 - No account, no server, no analytics or ad SDKs. Records the user enters are stored on the device and in the user's private iCloud database (CloudKit) so their own devices stay in sync. The developer cannot access them.
 - HealthKit is read-only (body mass, body fat percentage, lean body mass, biological sex for the body map figure, workouts, sleep, step count, water intake) and is used only to show the user's own records and report. HealthKit data stays on the device and is not stored in iCloud. Nothing is written to HealthKit or shared with third parties.
+- Where HealthKit is identified in the app (guideline 2.5.1): onboarding page 4 "알림과 Apple 건강" explains that the app reads Apple Health (HealthKit) data and lists each data type, next to the "Apple 건강 연동" button. Settings > "Apple 건강" section shows the connection status and the same list of data types read from HealthKit. Records from HealthKit are labeled "Apple 건강" in the Records tab and the report.
 - Camera (optional): reads text from a lab result sheet or guesses food types from a meal photo, on the device with the Vision framework. Meal photos are not saved.
 - Coach chat (the face button on the Today tab): when the user types a question, an on-device Apple Foundation Models session only sorts the typed question into a fixed topic; every reply is pre-written text in the app. Questions about medicine, dose, prescription, or worrying symptoms always get "Please ask your doctor". Nothing leaves the device.
 - Apple Watch app: shows the next scheduled day, logs a dose record and a post-dose condition check, and shows a short coach line. It shares records with the iPhone app through the user's private iCloud database only.

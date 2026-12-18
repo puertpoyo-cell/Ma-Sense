@@ -124,6 +124,17 @@ struct OnboardingView: View {
             }
 
             if services.healthKit.isAvailable {
+                // 심사 2.5.1: HealthKit을 쓴다는 것과 읽는 항목을 화면에 밝힌다
+                Label {
+                    Text("onboarding.permissions.healthBody")
+                        .font(Typography.body)
+                        .lineSpacing(Typography.bodyLineSpacing)
+                        .foregroundStyle(Color.inkSecondary)
+                } icon: {
+                    Image(systemName: "heart.text.square")
+                        .foregroundStyle(Color.ink)
+                        .accessibilityHidden(true)
+                }
                 permissionRow("onboarding.permissions.health", state: healthState) {
                     let granted = (try? await services.healthKit.requestReadAuthorization()) ?? false
                     healthState = granted ? .granted : .denied

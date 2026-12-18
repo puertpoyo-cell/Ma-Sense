@@ -512,6 +512,9 @@ private struct SettingsForm: View {
             }
         } header: {
             SectionHeaderText("settings.section.health")
+        } footer: {
+            // 심사 2.5.1: HealthKit을 쓴다는 것과 읽는 항목을 화면에 밝힌다
+            Text("settings.health.footer")
         }
         .frostRow()
     }
