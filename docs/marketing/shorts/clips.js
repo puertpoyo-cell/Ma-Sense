@@ -27,7 +27,7 @@ function zoomTo(fx, fy, s, tx = 540, ty = 1150) {
 }
 function endCard(t0, dur, line2) {
   return [
-    { cls: '', html: '<img class="icon" src="img/icon.png">', keys: [[t0, { o: 0, y: 640, s: .85 }], [t0 + .6, { o: 1, y: 600, s: 1 }]] },
+    { cls: '', html: '<img class="icon" src="img/icon1024.png">', keys: [[t0, { o: 0, y: 640, s: .85 }], [t0 + .6, { o: 1, y: 600, s: 1 }]] },
     txt('h', '마선생', 840, t0 + .2),
     txt('s', '처방은 의사가, 기록은 마선생이.', 960, t0 + .4),
     { cls: 't', html: `<span class="pill">${line2}</span>`, keys: [[t0 + .8, { o: 0, y: 1130 }], [t0 + 1.3, { o: 1, y: 1100 }]] },

@@ -19,7 +19,7 @@ for f in glob.glob(src + '/*.png'):  # 스토어 스크린샷(1320x2868)에서 �
 for f in glob.glob(src + '/watch/*.png'):
     Image.open(f).convert('RGB').save(os.path.join(dst, os.path.basename(f)))
 P
-cp "$REPO/docs/privacy/app/img/icon.png" "$REPO"/docs/design/coach/*.svg "$W/img/"
+cp "$HERE/icon1024.png" "$REPO"/docs/design/coach/*.svg "$W/img/"
 mkdir -p "$OUT"
 # 영상(무음) → 배경음악(music.py, 클립 길이) 입히기
 mux() { node "$W/render.js" "$1" "$W/v.mp4"
