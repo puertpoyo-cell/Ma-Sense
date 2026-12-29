@@ -143,11 +143,11 @@ footer { border-top: 1px solid var(--grid-hairline); padding-top: var(--s5); col
     <h1>처방은 의사가,<br>기록은 마선생이.</h1>
     <p class="lead">주 1회 주사 치료를 받는 분을 위한 기록 앱입니다. 투약 날짜와 부위, 투약 후 컨디션, 체중을 담담하게 기록하고 진료 전에 한 장의 리포트로 정리합니다.</p>
     <div class="cta">
-      <a class="store" id="store" href="https://apps.apple.com/kr/app/id6826698144" hidden>
+      <a class="store" id="store" href="https://apps.apple.com/kr/app/id6826698144">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
         App Store에서 받기
       </a>
-      <span class="soon" id="soon">2027년 1월 초 App Store 출시 예정</span>
+      <span class="soon">지금 App Store에 있습니다</span>
     </div>
     <p class="meta">회원가입 없음 · 운영자 서버 없음 · 분석·광고 도구 없음</p>
   </div>
@@ -237,8 +237,6 @@ footer { border-top: 1px solid var(--grid-hairline); padding-top: var(--s5); col
 
 </main>
 <script>
-// 출시일(수동 출시) 전에는 App Store 버튼을 숨기고 "출시 예정"을 보인다. 출시일이 바뀌면 이 날짜만 고친다 (docs/MARKETING.md 3)
-const LAUNCH = "2027-01-05T00:00:00+09:00";
 // App Store Connect 분석 > 획득 > 캠페인에서 처음 만든 링크의 pt 값 (계정마다 하나). 비어 있으면 캠페인 집계 없이 일반 링크
 const PROVIDER_TOKEN = "";
 // 들어온 경로: ?c=clinic 처럼 붙이면 그 이름으로 캠페인(ct)이 집계된다. 목록 밖 값은 landing으로 본다
@@ -249,10 +247,6 @@ const channel = CHANNELS.includes(params.get("c")) ? params.get("c") : "landing"
 const store = document.getElementById("store");
 if (PROVIDER_TOKEN) {
   store.href = "https://apps.apple.com/app/apple-store/id6826698144?pt=" + PROVIDER_TOKEN + "&ct=" + channel + "&mt=8";
-}
-if (Date.now() >= Date.parse(LAUNCH) || params.has("launched")) {
-  store.hidden = false;
-  document.getElementById("soon").hidden = true;
 }
 </script>
 </body>
